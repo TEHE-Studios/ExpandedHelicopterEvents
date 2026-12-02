@@ -49,5 +49,7 @@ description=
 description=
 description=[h3]Copyright 2026 shark, Chuckleberry Finn, and TEHE Studios. This item is not authorized for posting on Steam, except under the Steam account named shark, and/or Chuckleberry Finn.[/h3]
 description=
+description=[I]Between Sun and Moon" by Silent Sight, licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Converted to OGG.[/I]
+description=
 tags=Build 41;Build 42;Framework
 visibility=public
