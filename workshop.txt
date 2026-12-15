@@ -47,6 +47,8 @@ description=
 description=[url=https://github.com/TEHE-Studios/ExpandedHelicopterEvents/blob/main/README.md][img]https://raw.githubusercontent.com/TEHE-Studios/ExpandedHelicopterEvents/main/images/steamToGithub.png[/img][/url]
 description=
 description=
+description=[i]"Between Sun and Moon" by Silent Sight, licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Converted to OGG.[/i]
+description=
 description=[h3]Copyright 2026 shark, Chuckleberry Finn, and TEHE Studios. This item is not authorized for posting on Steam, except under the Steam account named shark, and/or Chuckleberry Finn.[/h3]
 description=
 description=

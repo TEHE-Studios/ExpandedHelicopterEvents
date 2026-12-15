@@ -46,7 +46,7 @@ presetCore.registerPreset("Spiffocopter", {
 	},
 	crashType = {"Bell206SpiffoFuselage"},
 	hoverOnTargetDuration = {1000,1225},
-	scrapItems = {"EHE.Bell206HalfSkirt", "EHE.Bell206RotorBlade", 2, "EHE.Bell206TailBlade", 2, "Base.ScrapMetal", 10},
+	scrapItems = {"EHE.Bell206HalfSkirt", "EHE.Bell206RotorBlade1", 2, "EHE.Bell206TailBlade", 2, "Base.ScrapMetal", 10},
 	scrapVehicles = {"Bell206SpiffoTail"},
 	eventSoundEffects = {
 		["flightSound"] = "eHelicopter"
@@ -176,7 +176,7 @@ presetCore.registerPreset("IRS", {
 	},
 	hoverOnTargetDuration = {1000,1225},
 	crashType = {"Bell206IRSFuselage"},
-	scrapItems = {"EHE.Bell206HalfSkirt", "EHE.Bell206RotorBlade", 2, "EHE.Bell206TailBlade", 2, "Base.ScrapMetal", 10},
+	scrapItems = {"EHE.Bell206HalfSkirt", "EHE.Bell206RotorBlade1", 2, "EHE.Bell206TailBlade", 2, "Base.ScrapMetal", 10},
 	scrapVehicles = {"Bell206IRSTail"},
 	weaponArray = {"SWH_IRSRifle"},
 	speed = 0.9,
@@ -307,9 +307,9 @@ presetCore.registerPreset("Helikopter", {
 presetCore.registerPreset("SandyClaws", {
 	markerColor = {r=0.96,g=0.21,b=0.78},
 	speed = 2,
-	crashType = {"UH1HSantaFuselage"},
-	scrapItems = {"EHE.UH1HHalfSkirt", "EHE.Bell206RotorBlade", 2, "EHE.Bell206TailBlade", 2, "Base.ScrapMetal", 10,},
-	scrapVehicles = {"UH1HSantaTail"},
+	crashType = {"UH60SantaFuselage"},
+	scrapItems = {"EHE.UH1HHalfSkirt2", "EHE.Bell206RotorBlade1", 2, "EHE.Bell206TailBlade", 2, "Base.ScrapMetal", 10,},
+	scrapVehicles = {"UH60SantaTail"},
 	crew = {
 		{outfit="AlienSanta", female=0}
 	},
@@ -368,7 +368,7 @@ presetCore.registerPreset("BuffCorrell", {
 	markerColor = {r=0.96,g=0.21,b=0.78},
 	crashType = false,
 	crew = {
-		{ outfit="EHESurvivorPilot", female=0 }
+		{ outfit="EHE_SurvivorPilot", female=0 }
 	},
 	speed = 0.8,
 	eventMarkerIcon = "media/ui/plane.png",

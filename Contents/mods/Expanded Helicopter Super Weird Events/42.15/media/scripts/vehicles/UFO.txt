@@ -36,7 +36,7 @@ module Base
 
 		spawnOffsetY = 0.19392952,
 
-		textureMask = Vehicle_UFO_mask,
+		textureMask = vehicles/SWH/Vehicle_UFO_mask,
 		extents = 8.1852 2.0370 8.1111,
 		mass = 200,
 		physicsChassisShape = 8.4444 2.0370 8.4074,

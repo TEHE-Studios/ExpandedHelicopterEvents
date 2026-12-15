@@ -28,7 +28,7 @@ module Base
 			texture = vehicles/SWH/Vehicle_SpiffoBurger,
 		}
 
-		textureMask = Vehicle_SpiffoBurger_mask,
+		textureMask = vehicles/SWH/Vehicle_SpiffoBurger_mask,
 		extents = 0.2965 0.1356 0.2902,
 		mass = 200,
 		physicsChassisShape = 0.2839 0.1356 0.2776,

@@ -19,7 +19,7 @@ module Base
 
 		spawnOffsetY = 0.19392952,
 
-		textureMask = Vehicle_UH60_mask,
+		textureMask = vehicles/military/Vehicle_UH60_mask,
 		textureShadow = highlights/vehicleShadowUH60,
 		extents = 1.0000 1.4000 6.6000,
 		mass = 1500,

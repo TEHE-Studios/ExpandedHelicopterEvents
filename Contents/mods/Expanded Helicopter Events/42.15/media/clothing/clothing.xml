@@ -85,4 +85,647 @@
     </m_items>
 </m_MaleOutfits>
 
+<m_MaleOutfits>
+    <m_Name>EHE_CivilianPilot</m_Name>
+    <m_Guid>27cd3ee6-444a-536e-a87f-94284c6d7b70</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Aviators -->
+        <itemGUID>6b01e5b3-860d-4361-b43f-7b8ea152f1bf</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Ear Protectors -->
+        <itemGUID>ad6b1b95-a4ea-4a59-8a9e-997053b502f9</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Short Sleeve Formal Shirt -->
+        <itemGUID>00d77803-6b57-453b-89b6-135d2d642719</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Navy Trousers -->
+        <itemGUID>44cce7e4-8a27-4680-ba88-13aff807a88f</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Wrist Watch -->
+        <itemGUID>5fc22466-2942-4ba1-8c33-2a8528b73021</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Ankle Socks -->
+        <itemGUID>a1209137-d0a3-4c77-ae25-b0e5f24b7cf8</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Shoes -->
+        <itemGUID>593bea3d-c127-4574-ac1e-2197dc56e486</itemGUID>
+    </m_items>
+</m_MaleOutfits>
+
+<m_FemaleOutfits>
+    <m_Name>EHE_CivilianPilot</m_Name>
+    <m_Guid>47600fc4-2d08-55a2-82a4-0d295fa1abeb</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Aviators -->
+        <itemGUID>6b01e5b3-860d-4361-b43f-7b8ea152f1bf</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Ear Protectors -->
+        <itemGUID>ad6b1b95-a4ea-4a59-8a9e-997053b502f9</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Short Sleeve Formal Shirt -->
+        <itemGUID>00d77803-6b57-453b-89b6-135d2d642719</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Navy Trousers -->
+        <itemGUID>44cce7e4-8a27-4680-ba88-13aff807a88f</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Wrist Watch -->
+        <itemGUID>5fc22466-2942-4ba1-8c33-2a8528b73021</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Ankle Socks -->
+        <itemGUID>a1209137-d0a3-4c77-ae25-b0e5f24b7cf8</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Shoes -->
+        <itemGUID>593bea3d-c127-4574-ac1e-2197dc56e486</itemGUID>
+    </m_items>
+</m_FemaleOutfits>
+
+<m_MaleOutfits>
+    <m_Name>EHE_NewsReporter</m_Name>
+    <m_Guid>29cd78ee-7551-5d3f-b929-4b858928d587</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Formal Shirt -->
+        <itemGUID>ac7976de-2c73-44ea-9392-5d24ac1fb649</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Tie -->
+        <itemGUID>d53c3cb1-4c67-4627-b9d9-0da2cc024980</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Suit Jacket -->
+        <itemGUID>eecd5923-4944-4b33-9c4c-66045ea6984e</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Suit Trousers -->
+        <itemGUID>52acd769-424a-4cbb-b02a-441cb723b747</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Ankle Socks -->
+        <itemGUID>a1209137-d0a3-4c77-ae25-b0e5f24b7cf8</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Shoes -->
+        <itemGUID>593bea3d-c127-4574-ac1e-2197dc56e486</itemGUID>
+    </m_items>
+</m_MaleOutfits>
+
+<m_FemaleOutfits>
+    <m_Name>EHE_NewsReporter</m_Name>
+    <m_Guid>58ae708c-18f2-5287-928d-bffe59950409</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Formal Shirt -->
+        <itemGUID>ac7976de-2c73-44ea-9392-5d24ac1fb649</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Suit Jacket -->
+        <itemGUID>eecd5923-4944-4b33-9c4c-66045ea6984e</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Knee Skirt -->
+        <itemGUID>560a4435-e634-4e40-85e9-6104ece6b056</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Tights -->
+        <itemGUID>88225fb4-a18f-46eb-96d1-2ce415f52bf0</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Shoes -->
+        <itemGUID>593bea3d-c127-4574-ac1e-2197dc56e486</itemGUID>
+    </m_items>
+</m_FemaleOutfits>
+
+<m_MaleOutfits>
+    <m_Name>EHEPolicePilot</m_Name>
+    <m_Guid>b523ed81-d5de-5f93-ab68-1e13a004299d</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Aviators -->
+        <itemGUID>6b01e5b3-860d-4361-b43f-7b8ea152f1bf</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Ear Protectors -->
+        <itemGUID>ad6b1b95-a4ea-4a59-8a9e-997053b502f9</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- State Police Shirt -->
+        <itemGUID>6e3a5fbf-5473-4a8b-92d1-a10a48a52fef</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- State Police Trousers -->
+        <itemGUID>37c9c7d2-eacd-496b-b72c-e7c4d7984fbd</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Belt -->
+        <itemGUID>86a018e3-8701-4f67-9751-afd478c81f3f</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Holster -->
+        <itemGUID>f25bba7d-5935-44a6-8e1f-e8a7befca172</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Socks -->
+        <itemGUID>56d487e0-b329-45cd-8b35-8463491891fa</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Boots -->
+        <itemGUID>2717dfdb-49ef-401a-9715-c4487ce6abea</itemGUID>
+    </m_items>
+</m_MaleOutfits>
+
+<m_FemaleOutfits>
+    <m_Name>EHEPolicePilot</m_Name>
+    <m_Guid>b952a47a-d027-5395-9216-9d116ae5ed89</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Aviators -->
+        <itemGUID>6b01e5b3-860d-4361-b43f-7b8ea152f1bf</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Ear Protectors -->
+        <itemGUID>ad6b1b95-a4ea-4a59-8a9e-997053b502f9</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- State Police Shirt -->
+        <itemGUID>6e3a5fbf-5473-4a8b-92d1-a10a48a52fef</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- State Police Trousers -->
+        <itemGUID>37c9c7d2-eacd-496b-b72c-e7c4d7984fbd</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Belt -->
+        <itemGUID>86a018e3-8701-4f67-9751-afd478c81f3f</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Holster -->
+        <itemGUID>f25bba7d-5935-44a6-8e1f-e8a7befca172</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Socks -->
+        <itemGUID>56d487e0-b329-45cd-8b35-8463491891fa</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Boots -->
+        <itemGUID>2717dfdb-49ef-401a-9715-c4487ce6abea</itemGUID>
+    </m_items>
+</m_FemaleOutfits>
+
+<m_MaleOutfits>
+    <m_Name>EHEPoliceOfficer</m_Name>
+    <m_Guid>e6f915b8-0e83-542a-be78-46ba3c1d3e25</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- State Police Hat -->
+        <itemGUID>39c66338-430e-43d1-9bc9-7d9e998546e0</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- State Police Shirt -->
+        <itemGUID>6e3a5fbf-5473-4a8b-92d1-a10a48a52fef</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Police Vest -->
+        <itemGUID>d234e3b1-4e68-41b9-a48c-5669a8a52629</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- State Police Trousers -->
+        <itemGUID>37c9c7d2-eacd-496b-b72c-e7c4d7984fbd</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Belt -->
+        <itemGUID>86a018e3-8701-4f67-9751-afd478c81f3f</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Holster -->
+        <itemGUID>f25bba7d-5935-44a6-8e1f-e8a7befca172</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Socks -->
+        <itemGUID>56d487e0-b329-45cd-8b35-8463491891fa</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Boots -->
+        <itemGUID>2717dfdb-49ef-401a-9715-c4487ce6abea</itemGUID>
+    </m_items>
+</m_MaleOutfits>
+
+<m_FemaleOutfits>
+    <m_Name>EHEPoliceOfficer</m_Name>
+    <m_Guid>e86a7f43-e5e3-53cf-9fd5-175dc91dd3b5</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- State Police Hat -->
+        <itemGUID>39c66338-430e-43d1-9bc9-7d9e998546e0</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- State Police Shirt -->
+        <itemGUID>6e3a5fbf-5473-4a8b-92d1-a10a48a52fef</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Police Vest -->
+        <itemGUID>d234e3b1-4e68-41b9-a48c-5669a8a52629</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- State Police Trousers -->
+        <itemGUID>37c9c7d2-eacd-496b-b72c-e7c4d7984fbd</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Belt -->
+        <itemGUID>86a018e3-8701-4f67-9751-afd478c81f3f</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Holster -->
+        <itemGUID>f25bba7d-5935-44a6-8e1f-e8a7befca172</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Socks -->
+        <itemGUID>56d487e0-b329-45cd-8b35-8463491891fa</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Boots -->
+        <itemGUID>2717dfdb-49ef-401a-9715-c4487ce6abea</itemGUID>
+    </m_items>
+</m_FemaleOutfits>
+
+<m_MaleOutfits>
+    <m_Name>EHE_SurvivorPilot</m_Name>
+    <m_Guid>43d50038-d51a-5195-8f8c-64ca7b37913d</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>true</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Aviators -->
+        <itemGUID>6b01e5b3-860d-4361-b43f-7b8ea152f1bf</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Ear Protectors -->
+        <itemGUID>ad6b1b95-a4ea-4a59-8a9e-997053b502f9</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- T-Shirt -->
+        <itemGUID>19af00e4-ed4d-49bc-a893-a4a3376fe6da</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Leather Jacket -->
+        <itemGUID>553d6dcf-a362-4781-a320-dcc6d6b485da</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Jeans -->
+        <itemGUID>229b23f6-8e8f-4f16-837b-4fe950c48bfc</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Belt -->
+        <itemGUID>86a018e3-8701-4f67-9751-afd478c81f3f</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Heavy Socks -->
+        <itemGUID>6d9f4838-ed93-449a-9603-4b43e630b5b8</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Hiking Boots -->
+        <itemGUID>52fd75af-0c34-4d2c-9894-a8e791ffe592</itemGUID>
+    </m_items>
+</m_MaleOutfits>
+
+<m_MaleOutfits>
+    <m_Name>EHE_Survivor</m_Name>
+    <m_Guid>0e9869d2-4bc8-5b23-8bc4-3e1fc087632d</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Baseball Cap -->
+        <itemGUID>7b339ad5-da2e-42a5-8a51-ee87239a943c</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Flannel Shirt -->
+        <itemGUID>88b27ecc-8a00-4d1a-882e-1ab4f4a46350</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Hunting Vest -->
+        <probability>0.5</probability>
+        <itemGUID>c9381d1c-2d50-4bd0-9d38-076314141a34</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Jeans -->
+        <itemGUID>229b23f6-8e8f-4f16-837b-4fe950c48bfc</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Belt -->
+        <itemGUID>86a018e3-8701-4f67-9751-afd478c81f3f</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Heavy Socks -->
+        <itemGUID>6d9f4838-ed93-449a-9603-4b43e630b5b8</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Hiking Boots -->
+        <itemGUID>52fd75af-0c34-4d2c-9894-a8e791ffe592</itemGUID>
+    </m_items>
+</m_MaleOutfits>
+
+<m_MaleOutfits>
+    <m_Name>EHE_StrangerPilot</m_Name>
+    <m_Guid>2f63a02a-04e6-5cd0-b3c7-93b9a753abba</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>true</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Aviators -->
+        <itemGUID>6b01e5b3-860d-4361-b43f-7b8ea152f1bf</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Ear Protectors -->
+        <itemGUID>ad6b1b95-a4ea-4a59-8a9e-997053b502f9</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- T-Shirt -->
+        <itemGUID>19af00e4-ed4d-49bc-a893-a4a3376fe6da</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Leather Jacket -->
+        <itemGUID>579a4500-a514-4335-86d7-7e3336967e3b</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Trousers -->
+        <itemGUID>d3481027-59dc-42ac-9e66-8cc2ba1f66a4</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Socks -->
+        <itemGUID>56d487e0-b329-45cd-8b35-8463491891fa</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Work Boots -->
+        <itemGUID>16d40a43-6b93-4dd6-985f-e72bfc91456c</itemGUID>
+    </m_items>
+</m_MaleOutfits>
+
+<m_MaleOutfits>
+    <m_Name>EHE_Stranger</m_Name>
+    <m_Guid>00b51f1d-d8d3-518d-9479-c7fe884bfb2a</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>true</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Bandana Mask -->
+        <itemGUID>e9e67eaf-4871-4d1d-887e-01f2ef884dee</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Beanie -->
+        <probability>0.5</probability>
+        <itemGUID>e29ea6f7-5cff-40e5-9dd0-f80fef8276a7</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- T-Shirt -->
+        <itemGUID>19af00e4-ed4d-49bc-a893-a4a3376fe6da</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Padded Jacket -->
+        <itemGUID>6f83a2f6-3b02-4e25-b27e-7e112006d7e2</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Baggy Jeans -->
+        <itemGUID>8973893f-f324-4cdb-a32b-43cd0378174f</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Fingerless Gloves -->
+        <itemGUID>cf0b766a-c273-49b0-bee4-5a0bb6496491</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Heavy Socks -->
+        <itemGUID>6d9f4838-ed93-449a-9603-4b43e630b5b8</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Work Boots -->
+        <itemGUID>16d40a43-6b93-4dd6-985f-e72bfc91456c</itemGUID>
+    </m_items>
+</m_MaleOutfits>
+
+<m_MaleOutfits>
+    <m_Name>EHE_DeserterPilot</m_Name>
+    <m_Guid>62e0fd03-4c55-53a3-8d46-93daac9174e6</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Aviators -->
+        <itemGUID>6b01e5b3-860d-4361-b43f-7b8ea152f1bf</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Ear Protectors -->
+        <itemGUID>ad6b1b95-a4ea-4a59-8a9e-997053b502f9</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Dog Tags - Male -->
+        <itemGUID>49c8541a-7929-4752-bac3-4e303c9b9baf</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- CWU-27/P -->
+        <itemGUID>25b7d5d3-c92f-4aaa-8fe7-a8563871621c</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Shoulder Holster -->
+        <itemGUID>bd386b03-91c3-4cb2-a769-687472a32bf4</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Socks -->
+        <itemGUID>56d487e0-b329-45cd-8b35-8463491891fa</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Army Boots -->
+        <itemGUID>227cb2d5-05a5-44ed-872d-ac4ca16e80bc</itemGUID>
+    </m_items>
+</m_MaleOutfits>
+
+<m_MaleOutfits>
+    <m_Name>EHE_Deserter</m_Name>
+    <m_Guid>ff527fc3-9f85-5aa5-bfa4-3b50c8716ee1</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- Green Bandana -->
+        <itemGUID>6271dd07-f7ca-415c-a9e2-1dfb4782790e</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Sunglasses -->
+        <probability>0.5</probability>
+        <itemGUID>3d6530fd-b3c1-4ae3-ad23-657ed73c51fe</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Dog Tags - Male -->
+        <itemGUID>49c8541a-7929-4752-bac3-4e303c9b9baf</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Army T-Shirt -->
+        <itemGUID>0cc9f034-1d90-4f4c-9b17-e1dcf008b356</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Olive Vest -->
+        <itemGUID>fcbdd3eb-33ba-4a99-ac0d-e2da3442db64</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- ALICE Webbing -->
+        <itemGUID>f5927b83-59b0-467c-a9be-912ec5813909</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Woodland Pants -->
+        <itemGUID>d325b65d-497d-4c77-8919-74a65172cb94</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Fingerless Leather Gloves -->
+        <itemGUID>baec3522-a05d-4b62-ac11-24898d50f5f5</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Socks -->
+        <itemGUID>56d487e0-b329-45cd-8b35-8463491891fa</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Army Boots -->
+        <itemGUID>227cb2d5-05a5-44ed-872d-ac4ca16e80bc</itemGUID>
+    </m_items>
+</m_MaleOutfits>
+
+<m_FemaleOutfits>
+    <m_Name>EHE_HelicopterPilot</m_Name>
+    <m_Guid>82cbe313-6d65-5c3f-9932-d5ef87a4301b</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- SPH Helmet -->
+        <itemGUID>28c04952-0f67-45fa-a325-2288b032fe5d</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Dog Tags - Female -->
+        <itemGUID>6881c7a5-b977-49b8-97f0-b9ff4ec4cfc9</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Army T-Shirt -->
+        <itemGUID>0cc9f034-1d90-4f4c-9b17-e1dcf008b356</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- ALICE Webbing -->
+        <itemGUID>f5927b83-59b0-467c-a9be-912ec5813909</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- CWU-27/P -->
+        <itemGUID>25b7d5d3-c92f-4aaa-8fe7-a8563871621c</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Socks -->
+        <itemGUID>56d487e0-b329-45cd-8b35-8463491891fa</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Army Boots -->
+        <itemGUID>227cb2d5-05a5-44ed-872d-ac4ca16e80bc</itemGUID>
+    </m_items>
+</m_FemaleOutfits>
+
+<m_FemaleOutfits>
+    <m_Name>EHE_Soldier</m_Name>
+    <m_Guid>0ac64daa-e823-560a-8f8d-840b96b6a395</m_Guid>
+    <m_Top>false</m_Top>
+    <m_Pants>false</m_Pants>
+    <m_AllowPantsHue>false</m_AllowPantsHue>
+    <m_AllowTopTint>false</m_AllowTopTint>
+    <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+    <m_items>
+        <!-- PASGT Helmet -->
+        <itemGUID>9709be80-dbd9-4f98-90a6-aaab8e87cd28</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- PASGT Vest -->
+        <itemGUID>1a437dbb-cee9-4013-8e8a-e158acf98b62</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Dog Tags - Female -->
+        <itemGUID>6881c7a5-b977-49b8-97f0-b9ff4ec4cfc9</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Army T-Shirt -->
+        <itemGUID>0cc9f034-1d90-4f4c-9b17-e1dcf008b356</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- ALICE Webbing -->
+        <itemGUID>f5927b83-59b0-467c-a9be-912ec5813909</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Woodland Jacket -->
+        <itemGUID>b0d642f6-eb11-456c-aeb0-1b190b29a364</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Woodland Pants -->
+        <itemGUID>d325b65d-497d-4c77-8919-74a65172cb94</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Black Socks -->
+        <itemGUID>56d487e0-b329-45cd-8b35-8463491891fa</itemGUID>
+    </m_items>
+    <m_items>
+        <!-- Army Boots -->
+        <itemGUID>227cb2d5-05a5-44ed-872d-ac4ca16e80bc</itemGUID>
+    </m_items>
+</m_FemaleOutfits>
+
 </outfitManager>

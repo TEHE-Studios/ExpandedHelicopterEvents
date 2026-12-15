@@ -18,7 +18,7 @@ module Base
 		model { file = Vehicle_FEMASupplyDrop, scale = 1.4000, offset = 0.0000 0.1143 -0.0143, }
 		skin { texture = vehicles/military/Vehicle_FEMASupplyDrop, }
 
-		textureMask = Vehicle_FEMASupplyDrop_mask,
+		textureMask = vehicles/military/Vehicle_FEMASupplyDrop_mask,
 		extents = 1.0286 0.4571 1.1286,
 		mass = 550,
 		physicsChassisShape = 1.0000 0.4571 1.1000,

@@ -148,7 +148,7 @@ function util.Vector3GetY(ShmectorTree)
 		return ""
 	end
 	local tostring = tostring(ShmectorTree)
-	local coordinate = string.match(tostring, "%, Y%: (.-)%) %(")
+	local coordinate = string.match(tostring, "%, Y%: (.-)%, Z%:") or string.match(tostring, "%, Y%: (.-)%) %(")
 	coordinate = string.gsub(coordinate, ",",".")
 	--[debug]] print("EHE: Vector3-GetY-Workaround:  "..tostring.."  =  "..coordinate)
 	return coordinate

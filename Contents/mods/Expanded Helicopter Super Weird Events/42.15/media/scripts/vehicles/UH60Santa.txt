@@ -1,15 +1,15 @@
 module Base
 {
-    vehicle UH1HSantaFuselage
+    vehicle UH60SantaFuselage
     {
         template! = UH60Fuselage,
-        skin { texture = vehicles/SWH/Vehicle_UH1HSanta, }
+        skin { texture = vehicles/SWH/Vehicle_UH60Santa, }
     }
 
-    vehicle UH1HSantaTail
+    vehicle UH60SantaTail
     {
         template! = UH60Tail,
-        skin { texture = vehicles/SWH/Vehicle_UH1HSanta, }
+        skin { texture = vehicles/SWH/Vehicle_UH60Santa, }
         part EHE_meta
         {
             table EHE { metalKg = 20, }

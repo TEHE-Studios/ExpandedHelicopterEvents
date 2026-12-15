@@ -19,12 +19,12 @@ vars.shadow = true
 vars.shadowTexture = "helicopter_shadow"
 vars.markerColor = { r=1, g=1, b=1}
 vars.eventMarkerIcon = "media/ui/helievent.png"
-vars.crashType = { "UH1HFuselage"}
+vars.crashType = { "UH60GreenFuselage"}
 vars.addedCrashChance = 0
 vars.addedFunctionsToEvents = false --{ ["OnLaunch"] = false, ["OnCrash"] = false, ["OnHover"] = false, ["OnFlyaway"] = false, ["OnAttackHit"] = false, ["OnAttack"] = false, ["OnSpawnCrew"] = false, ["OnArrived"] = false}
-vars.scrapVehicles = { "UH1HTail"} --{"Base.TYPE","Base.TYPE"}
-vars.scrapItems = { "EHE.UH1HHalfSkirt", "EHE.UH1HRotorBlade", 2, "EHE.Bell206TailBlade", 2, "Base.ScrapMetal", 10}
-vars.crew = { { outfit="AirCrew"} }
+vars.scrapVehicles = { "UH60GreenTail"} --{"Base.TYPE","Base.TYPE"}
+vars.scrapItems = { "EHE.UH60Elevator", 1, "EHE.UH60WindowGreen", 1, "EHE.UH60DoorGreen", 1, "Base.ScrapMetal", 5}
+vars.crew = { { outfit="EHE_HelicopterPilot"} }
 vars.formationIDs = {}
 vars.dropItems = false
 vars.dropPackages = false

@@ -31,7 +31,7 @@ module Base
 
 		spawnOffsetY = 0.19392952,
 
-		textureMask = Vehicle_SurvivorSupplyDrop_mask,
+		textureMask = vehicles/civilian/Vehicle_SurvivorSupplyDrop_mask,
 		extents = 0.9864 0.4561 1.0942,
 		mass = 700,
 		physicsChassisShape = 0.9864 0.4561 1.0942,
