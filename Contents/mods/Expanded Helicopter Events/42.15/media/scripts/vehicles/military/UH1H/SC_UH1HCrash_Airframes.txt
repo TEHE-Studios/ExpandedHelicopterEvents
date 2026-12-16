@@ -71,71 +71,30 @@ module Base
 	}
 	template vehicle UH1HAirframe1
 	{
-		mechanicType = 2,
-		offRoadEfficiency = 1.1,
+		mechanicType = 1,
+		offRoadEfficiency = 0.8,
 		engineRepairLevel = 4,
-		playerDamageProtection = 1.3,
-
-		sound
-		{
-			engine = VehicleEngineSUV,
-			engineStart = VehicleEngineSUV,
-			engineTurnOff = VehicleEngineSUV,
-			ignitionFail = VehicleIgnitionFailSUV,
-		}
+		playerDamageProtection = 0,
 
 		extents = 3.0108 2.1720 10.4516,
-		mass = 1000,
+		mass = 200,
 		physicsChassisShape = 3.0108 2.1720 10.0000,
-		centerOfMassOffset = 0.0000 1.1290 0.0000,
-		shadowExtents = 5.5667 11.2634,
-		shadowOffset = 0.0118 -0.2548,
+		centerOfMassOffset = 0.0000 1.0860 0.0000,
+		spawnOffsetY = 0.19392952,
+		shadowExtents = 5.7603 11.5205,
+		shadowOffset = 0.0822 -0.2553,
 		textureShadow = highlights/UH1HCrash1_shadow,
-		engineForce = 15000,
-		engineQuality = 80,
-		engineLoudness = 20,
-		maxSpeed = 1,
-		brakingForce = 5,
-		stoppingMovementForce = 4.0,
-		rollInfluence = 0.50,
-		steeringIncrement = 0.04,
-		steeringClamp = 0.3,
-		suspensionStiffness = 70,
-		suspensionCompression = 9.00,
-		suspensionDamping = 2.88,
-		maxSuspensionTravelCm = 100,
-		suspensionRestLength = 10.0,
-		wheelFriction = 5.0,
-		frontEndDurability = 1800,
-		rearEndDurability = 1000,
-		seats = 1,
+		frontEndDurability = 550,
+		rearEndDurability = 150,
 
-		physics box
-		{
-			offset = 0.0000 1.0860 2.3788,
-			extents = 2.2151 1.3441 4.9785,
-			rotate = -7.0000 0.0000 0.0000,
-		}
+		area TruckBed { xywh = 0.0000 2.4000 3.0000 2.0000, }
 
-		physics box
-		{
-			offset = 0.0000 0.7969 -1.7849,
-			extents = 0.7634 0.5484 7.8925,
-			rotate = 0.0000 0.0000 0.0000,
-		}
+		template = Trunk/part/TruckBedOpen,
 
-		attachment trailer
+		part TruckBedOpen
 		{
-			offset = 0.0000 -3.2727 -17.8182,
-			rotate = 0.0000 0.0000 0.0000,
-			zoffset = -1.0000,
-		}
-
-		attachment trailerfront
-		{
-			offset = 0.0000 -4.0909 14.0909,
-			rotate = 0.0000 0.0000 0.0000,
-			zoffset = 1.0000,
+			category = nodisplay,
+			container { capacity = 300, }
 		}
 
 		part RotorBlade1
@@ -358,71 +317,30 @@ module Base
 	}
 	template vehicle UH1HAirframe2
 	{
-		mechanicType = 2,
-		offRoadEfficiency = 1.1,
+		mechanicType = 1,
+		offRoadEfficiency = 0.8,
 		engineRepairLevel = 4,
-		playerDamageProtection = 1.3,
-
-		sound
-		{
-			engine = VehicleEngineSUV,
-			engineStart = VehicleEngineSUV,
-			engineTurnOff = VehicleEngineSUV,
-			ignitionFail = VehicleIgnitionFailSUV,
-		}
+		playerDamageProtection = 0,
 
 		extents = 3.0108 2.1720 10.4516,
-		mass = 1000,
+		mass = 200,
 		physicsChassisShape = 3.0108 2.1720 10.0000,
-		centerOfMassOffset = 0.0000 1.1290 0.0000,
-		shadowExtents = 7.8247 11.2634,
-		shadowOffset = 0.0118 0.0978,
+		centerOfMassOffset = 0.0000 1.0860 0.0000,
+		spawnOffsetY = 0.19392952,
+		shadowExtents = 11.4475 11.4475,
+		shadowOffset = -1.4130 -0.0519,
 		textureShadow = highlights/UH1HCrash2_shadow,
-		engineForce = 15000,
-		engineQuality = 80,
-		engineLoudness = 20,
-		maxSpeed = 1,
-		brakingForce = 5,
-		stoppingMovementForce = 4.0,
-		rollInfluence = 0.50,
-		steeringIncrement = 0.04,
-		steeringClamp = 0.3,
-		suspensionStiffness = 70,
-		suspensionCompression = 9.00,
-		suspensionDamping = 2.88,
-		maxSuspensionTravelCm = 100,
-		suspensionRestLength = 10.0,
-		wheelFriction = 5.0,
-		frontEndDurability = 1800,
-		rearEndDurability = 1000,
-		seats = 1,
+		frontEndDurability = 550,
+		rearEndDurability = 150,
 
-		physics box
-		{
-			offset = 0.0000 1.0860 2.3788,
-			extents = 2.2151 1.3441 4.9785,
-			rotate = -7.0000 0.0000 0.0000,
-		}
+		area TruckBed { xywh = 0.0000 2.4000 3.0000 2.0000, }
 
-		physics box
-		{
-			offset = 0.0000 0.7969 -1.7849,
-			extents = 0.7634 0.5484 7.8925,
-			rotate = 0.0000 0.0000 0.0000,
-		}
+		template = Trunk/part/TruckBedOpen,
 
-		attachment trailer
+		part TruckBedOpen
 		{
-			offset = 0.0000 -3.2727 -17.8182,
-			rotate = 0.0000 0.0000 0.0000,
-			zoffset = -1.0000,
-		}
-
-		attachment trailerfront
-		{
-			offset = 0.0000 -4.0909 14.0909,
-			rotate = 0.0000 0.0000 0.0000,
-			zoffset = 1.0000,
+			category = nodisplay,
+			container { capacity = 300, }
 		}
 
 		part RotorBlade1
@@ -680,71 +598,30 @@ module Base
 	}
 	template vehicle UH1HAirframe3
 	{
-		mechanicType = 2,
-		offRoadEfficiency = 1.1,
+		mechanicType = 1,
+		offRoadEfficiency = 0.8,
 		engineRepairLevel = 4,
-		playerDamageProtection = 1.3,
-
-		sound
-		{
-			engine = VehicleEngineSUV,
-			engineStart = VehicleEngineSUV,
-			engineTurnOff = VehicleEngineSUV,
-			ignitionFail = VehicleIgnitionFailSUV,
-		}
+		playerDamageProtection = 0,
 
 		extents = 3.0108 2.1720 10.4516,
-		mass = 1000,
+		mass = 200,
 		physicsChassisShape = 3.0108 2.1720 10.0000,
-		centerOfMassOffset = 0.0000 1.1290 0.0000,
-		shadowExtents = 3.3505 14.2280,
-		shadowOffset = 0.1613 1.2849,
+		centerOfMassOffset = 0.0000 1.0860 0.0000,
+		spawnOffsetY = 0.19392952,
+		shadowExtents = 3.5327 14.1310,
+		shadowOffset = 0.1614 1.2883,
 		textureShadow = highlights/UH1HCrash3_shadow,
-		engineForce = 15000,
-		engineQuality = 80,
-		engineLoudness = 20,
-		maxSpeed = 1,
-		brakingForce = 5,
-		stoppingMovementForce = 4.0,
-		rollInfluence = 0.50,
-		steeringIncrement = 0.04,
-		steeringClamp = 0.3,
-		suspensionStiffness = 70,
-		suspensionCompression = 9.00,
-		suspensionDamping = 2.88,
-		maxSuspensionTravelCm = 100,
-		suspensionRestLength = 10.0,
-		wheelFriction = 5.0,
-		frontEndDurability = 1800,
-		rearEndDurability = 1000,
-		seats = 1,
+		frontEndDurability = 550,
+		rearEndDurability = 150,
 
-		physics box
-		{
-			offset = 0.0000 1.0860 2.3788,
-			extents = 2.2151 1.3441 4.9785,
-			rotate = -7.0000 0.0000 0.0000,
-		}
+		area TruckBed { xywh = 0.0000 2.4000 3.0000 2.0000, }
 
-		physics box
-		{
-			offset = 0.0000 0.7969 -1.7849,
-			extents = 0.7634 0.5484 7.8925,
-			rotate = 0.0000 0.0000 0.0000,
-		}
+		template = Trunk/part/TruckBedOpen,
 
-		attachment trailer
+		part TruckBedOpen
 		{
-			offset = 0.0000 -3.2727 -17.8182,
-			rotate = 0.0000 0.0000 0.0000,
-			zoffset = -1.0000,
-		}
-
-		attachment trailerfront
-		{
-			offset = 0.0000 -4.0909 14.0909,
-			rotate = 0.0000 0.0000 0.0000,
-			zoffset = 1.0000,
+			category = nodisplay,
+			container { capacity = 300, }
 		}
 
 		part RotorBlade1
@@ -790,7 +667,12 @@ module Base
 
 		skin
 		{
-			texture = vehicles/military/UH1H_Army,
+			texture = vehicles/military/UH1H_Army_Soot1,
+		}
+
+		skin
+		{
+			texture = vehicles/military/UH1H_Army_Soot2,
 		}
 
 		textureRust = vehicles/military/UH1H_Army,
