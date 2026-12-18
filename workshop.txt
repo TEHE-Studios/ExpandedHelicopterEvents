@@ -1,5 +1,7 @@
 version=1
-title=Expanded Helicopter Events
+id=2458631365
+beta=3858325451
+title=Expanded Helicopter Events [BETA]
 description=[H1][i]This mod replaces the vanilla helicopter event with a more dynamic suite of events which are both challenging and fair.[/i][/H1]
 description=[H3]Furthermore, the mod is designed as a framework and can be easily expandable and modifiable in itself.*[/h3]
 description=
@@ -50,7 +52,5 @@ description=
 description=[i]"Between Sun and Moon" by Silent Sight, licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Converted to OGG.[/i]
 description=
 description=[h3]Copyright 2026 shark, Chuckleberry Finn, and TEHE Studios. This item is not authorized for posting on Steam, except under the Steam account named shark, and/or Chuckleberry Finn.[/h3]
-description=
-description=
 tags=Build 41;Build 42;Framework
-visibility=public
+visibility=unlisted

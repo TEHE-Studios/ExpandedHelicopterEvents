@@ -4,3 +4,4 @@ description=This mod replaces the vanilla helicopter event with a more dynamic s
 poster=poster.png
 require=EasyConfigChucked
 versionMin=41.66
+versionMax=41
