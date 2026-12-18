@@ -48,6 +48,11 @@ function EHE_DebugTestWindow.populateTests()
 	for presetID, _ in pairs(presetCore.PRESETS) do
 		EHE_DebugTestWindow.Tests["Launch"][presetID] = function() EHE_DebugTestWindow.launchHeliTest(presetID, getPlayer()) end
 	end
+
+	EHE_DebugTestWindow.Tests["World Story"] = {}
+	for _, story in pairs({"crash", "drop", "flyers", "landed"}) do
+		EHE_DebugTestWindow.Tests["World Story"][story] = function() sendClientCommand("CustomDebugPanel", "storyTest", {story=story}) end
+	end
 end
 Events.OnGameBoot.Add(EHE_DebugTestWindow.populateTests)
 
@@ -266,6 +271,9 @@ local function onServerCommand(_module, _command, _data)
 		testAllLines.ALL_LINES = _data.lines or {}
 		testAllLines.DELAYS = _data.delays or {}
 		testAllLines.lastDemoTime = 0
+
+	elseif _command == "teleport" then
+		SendCommandToServer("/teleportto ".._data.x..",".._data.y..",".._data.z)
 	end
 end
 Events.OnServerCommand.Add(onServerCommand)

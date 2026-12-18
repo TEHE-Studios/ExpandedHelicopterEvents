@@ -45,7 +45,7 @@ function eHelicopter:crash()
 			end
 		end
 
-		if not returned_sq then
+		if (not returned_sq) or self.crashNearby then
 
 			local vehicleType = self.crashType[ZombRand(1,#self.crashType+1)]
 

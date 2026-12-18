@@ -36,7 +36,8 @@ local function onClientCommand(_module, _command, _player, _data)
 
 			if _data.crashIt == true then
 				heli.crashing = true
-				heli:crash()
+				heli.crashNearby = true
+				heli.crashDist = ZombRand(10,25)
 			end
 		end
 	end

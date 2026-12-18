@@ -51,6 +51,20 @@ local function onClientCommand(_module, _command, _player, _data)
 		globalModData.EventsOnSchedule = savedEvents
 		globalModData.lastDayScheduled = savedLastDay
 
+	elseif _command == "storyTest" then
+		local worldStories = require("EHE_worldStories.lua")
+		local px, py = _player:getX(), _player:getY()
+		local x, y = worldStories.offset(px, py, 30, 50)
+		worldStories.atSquare(x, y, 0, { command="EHE_story", story=_data.story })
+		local dist = math.sqrt(((px-x)*(px-x))+((py-y)*(py-y)))
+		local tx, ty = x+((px-x)/dist*10), y+((py-y)/dist*10)
+		print("EHE: DEBUG: storyTest: "..tostring(_data.story).." at "..x..", "..y)
+		if isServer() then
+			sendServerCommand(_player, "CustomDebugPanel", "teleport", {x=math.floor(tx)+0.5, y=math.floor(ty)+0.5, z=0})
+		else
+			_player:teleportTo(math.floor(tx)+0.5, math.floor(ty)+0.5, 0)
+		end
+
 	elseif _command == "getAnnouncerLines" then
 		local announcerCore = require("EHE_announcersCore.lua")
 		local lines = {}

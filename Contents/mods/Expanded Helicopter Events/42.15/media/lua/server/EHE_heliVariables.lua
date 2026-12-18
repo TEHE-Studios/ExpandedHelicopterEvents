@@ -95,6 +95,10 @@ vars.height = 7
 vars.state = false
 ---@field crashing
 vars.crashing = false
+---@field crashDist number|boolean distance to target to crash at
+vars.crashDist = false
+---@field crashNearby boolean allows crashing over loaded squares
+vars.crashNearby = false
 ---@field stoppedFastForward boolean
 vars.stoppedFastForward = false
 ---@field timeUntilCanAnnounce number

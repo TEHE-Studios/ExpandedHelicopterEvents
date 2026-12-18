@@ -14,6 +14,14 @@ link4 = Cytt's BuyMeACoffee = https://buymeacoffee.com/cytt,
 - Scheduler will reattempt to launch scuttled flights within 3 hours.
  - This should avoid pockets of no events (and a sudden wave of them) when there's bad weather for just part of the day.
 - B42 Specific: Refactored the targeting system to allow targeting animals. :(
+- New sandbox option: World Stories - scatters crash sites, supply drops, and landed helicopters across the map on a new save.
+- Helicopters now use weapons with their own fire rates, reloads, and targeting - rockets included.
+- Crashes now tear through buildings, roofs, and upper floors.
+- New outfits for helicopter crews.
+
+Super Weird Edition:
+- New HD textures for the IRS, Spiffo, and Santa helicopters.
+- Improvements to Super-Weird Events
 
 Under the Hood Stuff: (Stuff that's more technical and not experienced but worth mentioning)
 - New License for the Github repo.
