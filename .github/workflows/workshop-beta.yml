@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "Contents/**"
+      - "workshop.txt"
   workflow_dispatch:
 
 concurrency:
@@ -50,9 +53,10 @@ jobs:
             echo "::error::STEAM_USERNAME or STEAM_PASSWORD secret is not set in this repository."
             exit 1
           fi
-          "$HOME/Steam/steamcmd.sh" +login "$STEAM_ACCOUNT_NAME" "$STEAM_PASSWORD" +workshop_build_item "${{ runner.temp }}/workshop_beta.vdf" +quit | tee "${{ runner.temp }}/steamcmd.log"
-          if ! grep -q "Committing update...Success" "${{ runner.temp }}/steamcmd.log"; then
-            echo "::error::Workshop upload did not complete."
+          "$HOME/Steam/steamcmd.sh" +login "$STEAM_ACCOUNT_NAME" "$STEAM_PASSWORD" +workshop_build_item "${{ runner.temp }}/workshop_beta.vdf" +quit | tee "${{ runner.temp }}/steamcmd.raw" || true
+          tr -cd '[:print:]\n' < "${{ runner.temp }}/steamcmd.raw" > "${{ runner.temp }}/steamcmd.log"
+          if ! grep -q "Success\." "${{ runner.temp }}/steamcmd.log"; then
+            grep -E "ERROR|FAILED|Failure|Steam Guard|Invalid" "${{ runner.temp }}/steamcmd.log" | sed 's/^/::error::/' || echo "::error::Workshop upload did not complete."
             exit 1
           fi
 
