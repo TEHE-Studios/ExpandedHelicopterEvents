@@ -42,4 +42,48 @@ module SWH
 		OnCreate = EHE_printedMedia.setMediaInfo,
 	}
 
+    item Bell206FrontDoorSpiffo
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206FrontDoorSpiffo,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206FrontDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+    item Bell206RearDoorSpiffo
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206RearDoorSpiffo,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206RearDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+    item Bell206FrontDoorIRS
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206FrontDoorIRS,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206FrontDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+    item Bell206RearDoorIRS
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206RearDoorIRS,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206RearDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
 }

@@ -785,7 +785,6 @@ module Base
 		textureLights = vehicles/military/UH1H_Medevac,
 		textureDamage1Shell = Vehicles/military/Vehicle_UH1H_SootOverlay,
 		textureDamage2Shell = Vehicles/military/Vehicle_UH1H_SootOverlay2,
-		
 	}
 	vehicle SC_UH1HVariant3_TennesseePolice
 	{
@@ -801,6 +800,5 @@ module Base
 		textureLights = vehicles/civilian/UH1H_N750HP,
 		textureDamage1Shell = Vehicles/military/Vehicle_UH1H_SootOverlay,
 		textureDamage2Shell = Vehicles/military/Vehicle_UH1H_SootOverlay2,
-
 	}
 }
