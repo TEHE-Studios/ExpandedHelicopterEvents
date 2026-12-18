@@ -38,6 +38,7 @@ jobs:
           sudo apt-get install -y -qq lib32gcc-s1
           mkdir -p "$HOME/Steam"
           curl -sSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar -xz -C "$HOME/Steam"
+          "$HOME/Steam/steamcmd.sh" +quit || true
 
       - name: Upload to Workshop
         env:
@@ -45,9 +46,13 @@ jobs:
           STEAM_PASSWORD: ${{ secrets.STEAM_PASSWORD }}
         run: |
           set -o pipefail
+          if [ -z "$STEAM_ACCOUNT_NAME" ] || [ -z "$STEAM_PASSWORD" ]; then
+            echo "::error::STEAM_USERNAME or STEAM_PASSWORD secret is not set in this repository."
+            exit 1
+          fi
           "$HOME/Steam/steamcmd.sh" +login "$STEAM_ACCOUNT_NAME" "$STEAM_PASSWORD" +workshop_build_item "${{ runner.temp }}/workshop_beta.vdf" +quit | tee "${{ runner.temp }}/steamcmd.log"
-          if grep -qiE "ERROR|FAILED|Login Failure" "${{ runner.temp }}/steamcmd.log"; then
-            echo "::error::SteamCMD reported a failure."
+          if ! grep -q "Committing update...Success" "${{ runner.temp }}/steamcmd.log"; then
+            echo "::error::Workshop upload did not complete."
             exit 1
           fi
 
