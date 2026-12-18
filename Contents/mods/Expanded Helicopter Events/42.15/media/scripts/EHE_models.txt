@@ -31,4 +31,26 @@ module Base
     model UH1HHalfSkirt { mesh = WorldItems/UH1HHalfSkirt, texture = WorldItems/UH1HHalfSkirt, scale = 1.0, }
     model Bell206HalfSkirt { mesh = WorldItems/Bell206HalfSkirt, texture = WorldItems/Bell206HalfSkirt, scale = 1.0, }
     model Bell206TailBlade { mesh = WorldItems/Bell206TailBlade, texture = WorldItems/Bell206TailBlade, scale = 1.0, }
+
+    model UH1HCabinDoorArmy { mesh = WorldItems/UH1HCabinDoor, texture = vehicles/military/UH1H_Army, scale = 1.0, }
+    model UH1HCabinDoorMedevac { mesh = WorldItems/UH1HCabinDoor, texture = vehicles/military/UH1H_Medevac, scale = 1.0, }
+    model UH1HCabinDoorPolice { mesh = WorldItems/UH1HCabinDoor, texture = vehicles/civilian/UH1H_N750HP, scale = 1.0, }
+    model UH1HCrewDoorArmy { mesh = WorldItems/UH1HCrewDoor, texture = vehicles/military/UH1H_Army, scale = 1.0, }
+    model UH1HCrewDoorMedevac { mesh = WorldItems/UH1HCrewDoor, texture = vehicles/military/UH1H_Medevac, scale = 1.0, }
+    model UH1HCrewDoorPolice { mesh = WorldItems/UH1HCrewDoor, texture = vehicles/civilian/UH1H_N750HP, scale = 1.0, }
+    model UH1HSnappedBlade { mesh = WorldItems/UH1HSnappedRotorBlade, texture = vehicles/military/UH1H_Army, scale = 1.0, }
+
+    model Bell206FrontDoorN720HP { mesh = WorldItems/Bell206FrontDoor, texture = vehicles/civilian/N720HP, scale = 1.0, }
+    model Bell206FrontDoorN574OA { mesh = WorldItems/Bell206FrontDoor, texture = vehicles/civilian/N574OA, scale = 1.0, }
+    model Bell206FrontDoorN120LH { mesh = WorldItems/Bell206FrontDoor, texture = vehicles/civilian/N120LH, scale = 1.0, }
+    model Bell206FrontDoorN177TV { mesh = WorldItems/Bell206FrontDoor, texture = vehicles/civilian/N177TV, scale = 1.0, }
+    model Bell206FrontDoorN3KY { mesh = WorldItems/Bell206FrontDoor, texture = vehicles/civilian/N3KY, scale = 1.0, }
+    model Bell206FrontDoorN95SP { mesh = WorldItems/Bell206FrontDoor, texture = vehicles/civilian/N95SP, scale = 1.0, }
+    model Bell206RearDoorN720HP { mesh = WorldItems/Bell206RearDoor, texture = vehicles/civilian/N720HP, scale = 1.0, }
+    model Bell206RearDoorN574OA { mesh = WorldItems/Bell206RearDoor, texture = vehicles/civilian/N574OA, scale = 1.0, }
+    model Bell206RearDoorN120LH { mesh = WorldItems/Bell206RearDoor, texture = vehicles/civilian/N120LH, scale = 1.0, }
+    model Bell206RearDoorN177TV { mesh = WorldItems/Bell206RearDoor, texture = vehicles/civilian/N177TV, scale = 1.0, }
+    model Bell206RearDoorN3KY { mesh = WorldItems/Bell206RearDoor, texture = vehicles/civilian/N3KY, scale = 1.0, }
+    model Bell206RearDoorN95SP { mesh = WorldItems/Bell206RearDoor, texture = vehicles/civilian/N95SP, scale = 1.0, }
+    model Bell206SnappedBlade { mesh = WorldItems/Bell206SnappedRotorBlade, texture = vehicles/civilian/N720HP, scale = 1.0, }
 }

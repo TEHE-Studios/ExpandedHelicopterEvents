@@ -35,4 +35,9 @@ module Base
 			rotate = -90.0000 0.0000 -180.0000,
 		}
 	}
+
+	model Bell206FrontDoorSpiffo { mesh = WorldItems/Bell206FrontDoor, texture = vehicles/SWH/Vehicle_Bell206Spiffo, scale = 1.0, }
+	model Bell206RearDoorSpiffo { mesh = WorldItems/Bell206RearDoor, texture = vehicles/SWH/Vehicle_Bell206Spiffo, scale = 1.0, }
+	model Bell206FrontDoorIRS { mesh = WorldItems/Bell206FrontDoor, texture = vehicles/SWH/Vehicle_Bell206IRS, scale = 1.0, }
+	model Bell206RearDoorIRS { mesh = WorldItems/Bell206RearDoor, texture = vehicles/SWH/Vehicle_Bell206IRS, scale = 1.0, }
 }

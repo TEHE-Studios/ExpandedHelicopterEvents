@@ -13,5 +13,9 @@
     "SWH.SockConnoisseur": "Sock Connoisseur",
     "SWH.WhiteMale" : "White Male",
     "SWH.AlienBlaster" : "Alien Blaster",
-    "SWH.AlienPowerCells": "Alien Power Cells"
+    "SWH.AlienPowerCells": "Alien Power Cells",
+    "SWH.Bell206FrontDoorSpiffo": "Detached Bell 206 Front Door",
+    "SWH.Bell206RearDoorSpiffo": "Detached Bell 206 Rear Door",
+    "SWH.Bell206FrontDoorIRS": "Detached Bell 206 Front Door",
+    "SWH.Bell206RearDoorIRS": "Detached Bell 206 Rear Door"
 }

@@ -46,7 +46,7 @@ presetCore.registerPreset("Spiffocopter", {
 	},
 	crashType = {"Bell206SpiffoFuselage"},
 	hoverOnTargetDuration = {1000,1225},
-	scrapItems = {"EHE.Bell206HalfSkirt", "EHE.Bell206RotorBlade1", 2, "EHE.Bell206TailBlade", 2, "Base.ScrapMetal", 10},
+	scrapItems = {"SWH.Bell206FrontDoorSpiffo", 1, "SWH.Bell206RearDoorSpiffo", 1, "EHE.Bell206HalfSkirt", "EHE.Bell206RotorBlade1", 2, "EHE.Bell206TailBlade", 2, "Base.ScrapMetal", 10},
 	scrapVehicles = {"Bell206SpiffoTail"},
 	eventSoundEffects = {
 		["flightSound"] = "eHelicopter"
@@ -176,7 +176,7 @@ presetCore.registerPreset("IRS", {
 	},
 	hoverOnTargetDuration = {1000,1225},
 	crashType = {"Bell206IRSFuselage"},
-	scrapItems = {"EHE.Bell206HalfSkirt", "EHE.Bell206RotorBlade1", 2, "EHE.Bell206TailBlade", 2, "Base.ScrapMetal", 10},
+	scrapItems = {"SWH.Bell206FrontDoorIRS", 1, "SWH.Bell206RearDoorIRS", 1, "EHE.Bell206HalfSkirt", "EHE.Bell206RotorBlade1", 2, "EHE.Bell206TailBlade", 2, "Base.ScrapMetal", 10},
 	scrapVehicles = {"Bell206IRSTail"},
 	weaponArray = {"SWH_IRSRifle"},
 	speed = 0.9,

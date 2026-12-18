@@ -197,4 +197,224 @@ module EHE
 		Tags = ehe:heli_part_metal,
 	}
 
+	item UH1HCabinDoorArmy
+	{
+		DisplayCategory = Junk,
+		Weight = 20,
+		ItemType = base:normal,
+		WorldStaticModel = UH1HCabinDoorArmy,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/UH1HCabinDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item UH1HCabinDoorMedevac
+	{
+		DisplayCategory = Junk,
+		Weight = 20,
+		ItemType = base:normal,
+		WorldStaticModel = UH1HCabinDoorMedevac,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/UH1HCabinDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item UH1HCabinDoorPolice
+	{
+		DisplayCategory = Junk,
+		Weight = 20,
+		ItemType = base:normal,
+		WorldStaticModel = UH1HCabinDoorPolice,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/UH1HCabinDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item UH1HCrewDoorArmy
+	{
+		DisplayCategory = Junk,
+		Weight = 12,
+		ItemType = base:normal,
+		WorldStaticModel = UH1HCrewDoorArmy,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/UH1HCrewDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item UH1HCrewDoorMedevac
+	{
+		DisplayCategory = Junk,
+		Weight = 12,
+		ItemType = base:normal,
+		WorldStaticModel = UH1HCrewDoorMedevac,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/UH1HCrewDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item UH1HCrewDoorPolice
+	{
+		DisplayCategory = Junk,
+		Weight = 12,
+		ItemType = base:normal,
+		WorldStaticModel = UH1HCrewDoorPolice,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/UH1HCrewDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item UH1HSnappedBlade
+	{
+		DisplayCategory = Junk,
+		Weight = 10,
+		ItemType = base:normal,
+		WorldStaticModel = UH1HSnappedBlade,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/UH1HSnappedBlade,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206FrontDoorN720HP
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206FrontDoorN720HP,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206FrontDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206FrontDoorN574OA
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206FrontDoorN574OA,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206FrontDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206FrontDoorN120LH
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206FrontDoorN120LH,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206FrontDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206FrontDoorN177TV
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206FrontDoorN177TV,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206FrontDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206FrontDoorN3KY
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206FrontDoorN3KY,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206FrontDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206FrontDoorN95SP
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206FrontDoorN95SP,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206FrontDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206RearDoorN720HP
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206RearDoorN720HP,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206RearDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206RearDoorN574OA
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206RearDoorN574OA,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206RearDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206RearDoorN120LH
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206RearDoorN120LH,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206RearDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206RearDoorN177TV
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206RearDoorN177TV,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206RearDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206RearDoorN3KY
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206RearDoorN3KY,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206RearDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206RearDoorN95SP
+	{
+		DisplayCategory = Junk,
+		Weight = 15,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206RearDoorN95SP,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206RearDoor,
+		Tags = ehe:heli_part_metal,
+	}
+
+	item Bell206SnappedBlade
+	{
+		DisplayCategory = Junk,
+		Weight = 8,
+		ItemType = base:normal,
+		WorldStaticModel = Bell206SnappedBlade,
+		Tooltip = Tooltip_dismantle_helicopterpart,
+		Icon = EHE/heliPart/Bell206SnappedBlade,
+		Tags = ehe:heli_part_metal,
+	}
+
 }
