@@ -91,6 +91,9 @@ presetCore.registerPreset("military_UH1H_attack_cows", {
 
 -- Making passes to strafe and throwing out flyers
 presetCore.registerPreset("military_UH1H_attack_undead_evac", {
+	crashType = {"SC_UH1HVariant1_Medevac", "SC_UH1HVariant2_Medevac", "SC_UH1HVariant3_Medevac"},
+	scrapItems = {"EHE.UH1HCabinDoorMedevac", 1, "EHE.UH1HCrewDoorMedevac", 1, "EHE.UH1HSnappedBlade", 1, "Base.ScrapMetal", 5},
+	scrapVehicles = false,
 	announcerVoice = false,
 	inherit = {"military_nonhostile"},
 	hostilePreference = "IsoZombie",
@@ -486,12 +489,13 @@ presetCore.registerPreset("police_Bell206_fleeing", {
 presetCore.registerPreset("survivors", {
 	presetRandomSelection = {
 		"survivors_Bell206_N720HP",1,
-		"survivors_Bell206_N177TV",1,
-		"survivors_Bell206_N95SP",1,
-		"survivors_Cessna172",1,
-		"survivors_soldiers_UH1H",1,
-		"survivors_Bell206_N120LH",1,
-		"survivors_Bell206_N5740A",1,
+		"survivors_UH1H_N750HP",1,
+		"survivors_Bell206_N177TV",2,
+		"survivors_Bell206_N95SP",2,
+		"survivors_Cessna172",2,
+		"survivors_soldiers_UH1H",2,
+		"survivors_Bell206_N120LH",2,
+		"survivors_Bell206_N5740A",2,
 	},
 	---survivors_Bell206_N3KY is not a preset
 
@@ -527,6 +531,20 @@ presetCore.registerPreset("survivors_Bell206_N720HP", {
 	},
 	radioChatter = "AEBS_SurvivorCops",
 	callsigns = {"November-Seven-Two-Zero-Hotel-Papa", "Seven-Two-Zero", "Tennessee Bird"},
+})
+
+presetCore.registerPreset("survivors_UH1H_N750HP", {
+	inherit = {"survivors"},
+	crashType = {"SC_UH1HVariant1_TennesseePolice", "SC_UH1HVariant2_TennesseePolice", "SC_UH1HVariant3_TennesseePolice"},
+	scrapItems = {"EHE.UH1HCabinDoorPolice", 1, "EHE.UH1HCrewDoorPolice", 1, "EHE.UH1HSnappedBlade", 1, "Base.ScrapMetal", 5},
+	crew = {
+		{ outfit="EHE_SurvivorPilot", female = 0 },
+		{ outfit="EHE_Survivor", female = 0 },
+		{ outfit="EHE_Survivor", spawn = 75, female = 0 },
+	},
+	eventSoundEffects = { ["flightSound"] = "eMiliHeli" },
+	radioChatter = "AEBS_SurvivorCops",
+	callsigns = {"November-Seven-Five-Zero-Hotel-Papa", "Seven-Five-Zero", "Tennessee Bird"},
 })
 
 -- Cops from Indiana
@@ -593,9 +611,8 @@ presetCore.registerPreset("survivors_Bell206_N120LH", {
 -- Friendly now ex-soldiers trying to find safety, contrast to the deserters
 presetCore.registerPreset("survivors_soldiers_UH1H", {
 	inherit = {"survivors"},
-	crashType = {"Bell206Fuselage_N720HP"},
-	scrapVehicles = {"Bell206Tail_N720HP"},
-	scrapItems = {"EHE.Bell206FrontDoorN720HP", 1, "EHE.Bell206RearDoorN720HP", 1, "EHE.Bell206SnappedBlade", 1, "Base.ScrapMetal", 10},
+	crashType = {"SC_UH1HVariant1", "SC_UH1HVariant2", "SC_UH1HVariant3"},
+	scrapItems = {"EHE.UH1HCabinDoorArmy", 1, "EHE.UH1HCrewDoorArmy", 1, "EHE.UH1HSnappedBlade", 1, "Base.ScrapMetal", 10},
 	crew = {
 		{ outfit="EHE_SurvivorPilot", female = 0 },
 		{ outfit="EHE_Survivor", female = 0 },
