@@ -20,6 +20,58 @@ EHE_EventMarker.textureCoopNum = {
 	getTexture("media/ui/coop3.png"),
 	getTexture("media/ui/coop4.png")}
 
+EHE_EventMarker.slots = {}
+
+function EHE_EventMarker:getSlotPosition(slot)
+	local spacing = EHE_EventMarker.clickableSize * 1.8
+	local screenW = getCore():getScreenWidth()
+	local anchorX = (screenW/2) - (self.width/2)
+	local anchorY = EHE_EventMarker.iconSize/2
+	local perSide = math.ceil(screenW/spacing)
+	local row, count = 0, 0
+	while true do
+		for k=0, perSide*2 do
+			local x = anchorX + (((k%2 == 1) and -(k+1)/2 or k/2) * spacing)
+			local cx = x + (self.width/2)
+			if cx-(EHE_EventMarker.clickableSize/2) >= 0 and cx+(EHE_EventMarker.clickableSize/2) <= screenW then
+				if count == slot then return x, anchorY + (row*spacing) end
+				count = count + 1
+			end
+		end
+		row = row + 1
+	end
+end
+
+
+function EHE_EventMarker:releaseSlot()
+	if not self.markerSlot then return end
+	local slots = EHE_EventMarker.slots[self.player:getPlayerNum()]
+	if slots and slots[self.markerSlot] == self then slots[self.markerSlot] = nil end
+	self.markerSlot = nil
+end
+
+
+function EHE_EventMarker:claimSlot()
+	if self.markerSlot or self.manual then return end
+	local pNum = self.player:getPlayerNum()
+	EHE_EventMarker.slots[pNum] = EHE_EventMarker.slots[pNum] or {}
+	local slots = EHE_EventMarker.slots[pNum]
+	local slot = 0
+	while slots[slot] do slot = slot + 1 end
+	slots[slot] = self
+	self.markerSlot = slot
+	local x, y = self:getSlotPosition(slot)
+	self:setX(x)
+	self:setY(y)
+end
+
+
+function EHE_EventMarker:setVisible(visible)
+	ISUIElement.setVisible(self, visible)
+	if not self.player then return end
+	if visible then self:claimSlot() else self:releaseSlot() end
+end
+
 function EHE_EventMarker:initialise()
 	ISUIElement.initialise(self)
 	self:addToUIManager()
@@ -71,6 +123,11 @@ function EHE_EventMarker:onMouseMoveOutside(dx, dy)
 
 	if self.moving then
 
+		if (dx ~= 0 or dy ~= 0) and not self.manual then
+			self.manual = true
+			self:releaseSlot()
+		end
+
 		if self.parent then
 			self.parent:setX(self.parent.x + dx)
 			self.parent:setY(self.parent.y + dy)
@@ -79,9 +136,6 @@ function EHE_EventMarker:onMouseMoveOutside(dx, dy)
 			self:setY(self.y + dy)
 			self:bringToTop()
 		end
-
-		local p = self:getPlayer()
-		if p then p:getModData()["EHE_eventMarkerPlacement"] = {self.x, self.y} end
 	end
 end
 
@@ -90,6 +144,11 @@ function EHE_EventMarker:onMouseMove(dx, dy)
 	if not self.moveWithMouse then return end
 	self.mouseOver = true
 	if self.moving then
+		if (dx ~= 0 or dy ~= 0) and not self.manual then
+			self.manual = true
+			self:releaseSlot()
+		end
+
 		if self.parent then
 			self.parent:setX(self.parent.x + dx)
 			self.parent:setY(self.parent.y + dy)
@@ -98,8 +157,6 @@ function EHE_EventMarker:onMouseMove(dx, dy)
 			self:setY(self.y + dy)
 			self:bringToTop()
 		end
-		local p = self:getPlayer()
-		if p then p:getModData()["EHE_eventMarkerPlacement"] = {self.x, self.y} end
 	end
 end
 
