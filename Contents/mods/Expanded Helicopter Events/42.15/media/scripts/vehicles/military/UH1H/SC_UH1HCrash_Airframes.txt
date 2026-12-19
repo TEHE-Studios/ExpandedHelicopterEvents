@@ -667,12 +667,7 @@ module Base
 
 		skin
 		{
-			texture = vehicles/military/UH1H_Army_Soot1,
-		}
-
-		skin
-		{
-			texture = vehicles/military/UH1H_Army_Soot2,
+			texture = vehicles/military/UH1H_Army,
 		}
 
 		textureRust = vehicles/military/UH1H_Army,
