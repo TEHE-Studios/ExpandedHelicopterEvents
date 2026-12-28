@@ -673,8 +673,8 @@ module Base
 		textureRust = vehicles/military/UH1H_Army,
 		textureMask = vehicles/military/UH1H_Army,
 		textureLights = vehicles/military/UH1H_Army,
-		textureDamage1Shell = Vehicles/military/Vehicle_UH1H_SootOverlay,
-		textureDamage2Shell = Vehicles/military/Vehicle_UH1H_SootOverlay2,
+		textureDamage1Shell = vehicles/military/Vehicle_UH1H_SootOverlay,
+		textureDamage2Shell = vehicles/military/Vehicle_UH1H_SootOverlay2,
 	}
 	vehicle SC_UH1HVariant1_Medevac
 	{
@@ -688,8 +688,8 @@ module Base
 		textureRust = vehicles/military/UH1H_Medevac,
 		textureMask = vehicles/military/UH1H_Medevac,
 		textureLights = vehicles/military/UH1H_Medevac,
-		textureDamage1Shell = Vehicles/military/Vehicle_UH1H_SootOverlay,
-		textureDamage2Shell = Vehicles/military/Vehicle_UH1H_SootOverlay2,
+		textureDamage1Shell = vehicles/military/Vehicle_UH1H_SootOverlay,
+		textureDamage2Shell = vehicles/military/Vehicle_UH1H_SootOverlay2,
 	}
 	vehicle SC_UH1HVariant1_TennesseePolice
 	{
@@ -703,8 +703,8 @@ module Base
 		textureRust = vehicles/civilian/UH1H_N750HP,
 		textureMask = vehicles/civilian/UH1H_N750HP,
 		textureLights = vehicles/civilian/UH1H_N750HP,
-		textureDamage1Shell = Vehicles/military/Vehicle_UH1H_SootOverlay,
-		textureDamage2Shell = Vehicles/military/Vehicle_UH1H_SootOverlay2,
+		textureDamage1Shell = vehicles/military/Vehicle_UH1H_SootOverlay,
+		textureDamage2Shell = vehicles/military/Vehicle_UH1H_SootOverlay2,
 	}
 	vehicle SC_UH1HVariant2
 	{
@@ -718,8 +718,8 @@ module Base
 		textureRust = vehicles/military/UH1H_Army,
 		textureMask = vehicles/military/UH1H_Army,
 		textureLights = vehicles/military/UH1H_Army,
-		textureDamage1Shell = Vehicles/military/Vehicle_UH1H_SootOverlay,
-		textureDamage2Shell = Vehicles/military/Vehicle_UH1H_SootOverlay2,
+		textureDamage1Shell = vehicles/military/Vehicle_UH1H_SootOverlay,
+		textureDamage2Shell = vehicles/military/Vehicle_UH1H_SootOverlay2,
 	}
 	vehicle SC_UH1HVariant2_Medevac
 	{
@@ -733,8 +733,8 @@ module Base
 		textureRust = vehicles/military/UH1H_Medevac,
 		textureMask = vehicles/military/UH1H_Medevac,
 		textureLights = vehicles/military/UH1H_Medevac,
-		textureDamage1Shell = Vehicles/military/Vehicle_UH1H_SootOverlay,
-		textureDamage2Shell = Vehicles/military/Vehicle_UH1H_SootOverlay2,
+		textureDamage1Shell = vehicles/military/Vehicle_UH1H_SootOverlay,
+		textureDamage2Shell = vehicles/military/Vehicle_UH1H_SootOverlay2,
 	}
 	vehicle SC_UH1HVariant2_TennesseePolice
 	{
@@ -748,8 +748,8 @@ module Base
 		textureRust = vehicles/civilian/UH1H_N750HP,
 		textureMask = vehicles/civilian/UH1H_N750HP,
 		textureLights = vehicles/civilian/UH1H_N750HP,
-		textureDamage1Shell = Vehicles/military/Vehicle_UH1H_SootOverlay,
-		textureDamage2Shell = Vehicles/military/Vehicle_UH1H_SootOverlay2,
+		textureDamage1Shell = vehicles/military/Vehicle_UH1H_SootOverlay,
+		textureDamage2Shell = vehicles/military/Vehicle_UH1H_SootOverlay2,
 	}
 	vehicle SC_UH1HVariant3
 	{
@@ -763,8 +763,8 @@ module Base
 		textureRust = vehicles/military/UH1H_Army,
 		textureMask = vehicles/military/UH1H_Army,
 		textureLights = vehicles/military/UH1H_Army,
-		textureDamage1Shell = Vehicles/military/Vehicle_UH1H_SootOverlay,
-		textureDamage2Shell = Vehicles/military/Vehicle_UH1H_SootOverlay2,
+		textureDamage1Shell = vehicles/military/Vehicle_UH1H_SootOverlay,
+		textureDamage2Shell = vehicles/military/Vehicle_UH1H_SootOverlay2,
 	}
 	vehicle SC_UH1HVariant3_Medevac
 	{
@@ -778,8 +778,8 @@ module Base
 		textureRust = vehicles/military/UH1H_Medevac,
 		textureMask = vehicles/military/UH1H_Medevac,
 		textureLights = vehicles/military/UH1H_Medevac,
-		textureDamage1Shell = Vehicles/military/Vehicle_UH1H_SootOverlay,
-		textureDamage2Shell = Vehicles/military/Vehicle_UH1H_SootOverlay2,
+		textureDamage1Shell = vehicles/military/Vehicle_UH1H_SootOverlay,
+		textureDamage2Shell = vehicles/military/Vehicle_UH1H_SootOverlay2,
 	}
 	vehicle SC_UH1HVariant3_TennesseePolice
 	{
@@ -793,7 +793,7 @@ module Base
 		textureRust = vehicles/civilian/UH1H_N750HP,
 		textureMask = vehicles/civilian/UH1H_N750HP,
 		textureLights = vehicles/civilian/UH1H_N750HP,
-		textureDamage1Shell = Vehicles/military/Vehicle_UH1H_SootOverlay,
-		textureDamage2Shell = Vehicles/military/Vehicle_UH1H_SootOverlay2,
+		textureDamage1Shell = vehicles/military/Vehicle_UH1H_SootOverlay,
+		textureDamage2Shell = vehicles/military/Vehicle_UH1H_SootOverlay2,
 	}
 }

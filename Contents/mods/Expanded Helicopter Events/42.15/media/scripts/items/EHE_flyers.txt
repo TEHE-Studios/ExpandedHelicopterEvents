@@ -21,7 +21,7 @@ module EHE
         ItemType = base:literature,
         ReadType = newspaper,
         Tags = base:fastread;base:picture,
-        Icon = EHE/flyerPav,
+        Icon = EHE/FlyerPav,
         Tooltip = Tooltip_FlyerCDC,
         WorldStaticModel = PAVFlyer,
         OnCreate = EHE_printedMedia.setMediaInfo,

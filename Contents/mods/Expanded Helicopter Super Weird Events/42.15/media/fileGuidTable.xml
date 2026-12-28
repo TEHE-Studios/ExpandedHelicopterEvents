@@ -57,47 +57,47 @@
 	</files>
 
 	<files>
-	<path>media/clothing/clothingItems/AlienSkin.xml</path>
+	<path>media/clothing/ClothingItems/AlienSkin.xml</path>
 	<guid>d5768fec-f732-4e4b-ad50-193e55d6400f</guid>
 	</files>
 
 	<files>
-	<path>media/clothing/clothingItems/AlienMuscles.xml</path>
+	<path>media/clothing/ClothingItems/AlienMuscles.xml</path>
 	<guid>527f5df2-3abc-4803-9fa9-fdac590d0f0e</guid>
 	</files>
 
 	<files>
-	<path>media/clothing/clothingItems/AlienSneakers.xml</path>
+	<path>media/clothing/ClothingItems/AlienSneakers.xml</path>
 	<guid>7d7d8caf-bcb7-4bbf-8672-a0071753857e</guid>
 	</files>
 
 	<files>
-	<path>media/clothing/clothingItems/WhiteMale.xml</path>
+	<path>media/clothing/ClothingItems/WhiteMale.xml</path>
 	<guid>ccd1e523-7e92-4f6e-a5f4-0b4841cb15fe</guid>
 	</files>
 
 	<files>
-	<path>media/clothing/clothingItems/SpiffoSkin.xml</path>
+	<path>media/clothing/ClothingItems/SpiffoSkin.xml</path>
 	<guid>cd4610a0-49d1-4d5c-9fdd-bdd5e5a493aa</guid>
 	</files>
 
 	<files>
-		<path>media/clothing/clothingItems/SockConnoisseur.xml</path>
+		<path>media/clothing/ClothingItems/SockConnoisseur.xml</path>
 		<guid>e9a59924-ca77-4ccb-a810-5420a5d5b10c</guid>
 	</files>
 
 	<files>
-	<path>media/clothing/clothingItems/Hat_SpiffoWarHelmet.xml</path>
+	<path>media/clothing/ClothingItems/Hat_SpiffoWarHelmet.xml</path>
 	<guid>996fe619-9bb4-4725-86e4-32211147d2df</guid>
 	</files>
 
 	<files>
-	<path>media/clothing/clothingItems/SpiffoWarSuit.xml</path>
+	<path>media/clothing/ClothingItems/SpiffoWarSuit.xml</path>
 	<guid>387547bd-fef7-4305-b83a-ce31090dc098</guid>
 	</files>
 
 	<files>
-	<path>media/clothing/clothingItems/SpiffoWarTail.xml</path>
+	<path>media/clothing/ClothingItems/SpiffoWarTail.xml</path>
 	<guid>4d37a5ce-c152-4dd4-b632-c13c99e0da54</guid>
 	</files>
 		

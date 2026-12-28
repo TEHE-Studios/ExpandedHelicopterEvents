@@ -127,7 +127,7 @@ module EHE
 		ItemType = base:normal,
 		WorldStaticModel = Bell206RotorBlade1,
 		Tooltip = Tooltip_dismantle_helicopterpart,
-		Icon = EHE/heliPart/Rotorblade1,
+		Icon = EHE/heliPart/rotorblade1,
 		Tags = ehe:heli_part_metal,
 	}
 
@@ -138,7 +138,7 @@ module EHE
 		ItemType = base:normal,
 		WorldStaticModel = Bell206RotorBlade2,
 		Tooltip = Tooltip_dismantle_helicopterpart,
-		Icon = EHE/heliPart/Rotorblade2,
+		Icon = EHE/heliPart/rotorblade2,
 		Tags = ehe:heli_part_metal,
 	}
 
@@ -171,7 +171,7 @@ module EHE
 		ItemType = base:normal,
 		WorldStaticModel = UH1HRotorBlade1,
 		Tooltip = Tooltip_dismantle_helicopterpart,
-		Icon = EHE/heliPart/Rotorblade1,
+		Icon = EHE/heliPart/rotorblade1,
 		Tags = ehe:heli_part_metal,
 	}
 
@@ -182,7 +182,7 @@ module EHE
 		ItemType = base:normal,
 		WorldStaticModel = UH1HRotorBlade2,
 		Tooltip = Tooltip_dismantle_helicopterpart,
-		Icon = EHE/heliPart/Rotorblade2,
+		Icon = EHE/heliPart/rotorblade2,
 		Tags = ehe:heli_part_metal,
 	}
 

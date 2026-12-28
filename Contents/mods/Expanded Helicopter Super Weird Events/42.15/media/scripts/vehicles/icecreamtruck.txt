@@ -6,7 +6,7 @@ module Base
 	    template! = StepVan,
 
         model { file = Vehicles_StepVanSmashedFront, scale = 1.8200, offset = 0.0000 0.4725 0.0000, }
-		skin { texture = vehicles/SWH/vehicle_icecream, }
+		skin { texture = vehicles/SWH/Vehicle_Icecream, }
 
 		template = PassengerSeat2,
 

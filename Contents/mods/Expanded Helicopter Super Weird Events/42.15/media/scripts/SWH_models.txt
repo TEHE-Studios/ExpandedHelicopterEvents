@@ -26,8 +26,8 @@ module Base
 	}
 	model AlienBlaster
 	{
-		mesh = Weapons/1Handed/AlienBlaster,
-		texture = Weapons/1Handed/AlienBlaster,
+		mesh = weapons/1handed/AlienBlaster,
+		texture = weapons/1handed/AlienBlaster,
 
 		attachment muzzle
 		{

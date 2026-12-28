@@ -34,7 +34,7 @@ module Base {
     
     sound eHeliPoliceWarning {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/crashes_bombs_misc/policeemergencywarning.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
+        clip { file = media/sound/crashes_bombs_misc/PoliceEmergencyWarning.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
 
     sound eHeliPoliceSiren {
         category = EHE: Main, loop = true, is3D = true,
