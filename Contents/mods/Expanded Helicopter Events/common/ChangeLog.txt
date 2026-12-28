@@ -18,6 +18,7 @@ link4 = Cytt's BuyMeACoffee = https://buymeacoffee.com/cytt,
 - Helicopters now use weapons with their own fire rates, reloads, and targeting - rockets included.
 - Crashes now tear through buildings, roofs, and upper floors.
 - New outfits for helicopter crews.
+- Music has been remastered.
 
 Super Weird Edition:
 - New HD textures for the IRS, Spiffo, and Santa helicopters.

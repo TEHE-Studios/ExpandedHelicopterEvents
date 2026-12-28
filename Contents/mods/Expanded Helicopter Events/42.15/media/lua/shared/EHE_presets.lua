@@ -732,7 +732,7 @@ presetCore.registerPreset("deserters_UH1H_raidingparty", {
 	addedFunctionsToEvents = {["OnApproach"] = subEvents.spawnNPCs},
 
 	eventSoundEffects = {
-		["flightSound"] = { "eMiliHeli", "eHeliMusicHostile"},
+		["flightSound"] = { "eMiliHeli", "eHeliMusicAggressive"},
 	},
 })
 

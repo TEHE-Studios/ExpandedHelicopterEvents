@@ -73,3 +73,7 @@ HOTFIX 1:
 [ 10/12/25 ]
 - Markers use UI position instead of the player's.
 [ ------ ]
+
+[ 12/28/26 ]
+- Music has been remastered.
+[ ------ ]

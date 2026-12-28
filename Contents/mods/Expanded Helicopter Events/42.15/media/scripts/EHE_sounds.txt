@@ -48,14 +48,17 @@ module Base {
         category = EHE: Main, loop = true, is3D = true,
         clip { file = media/sound/music/banjo-romp-Caffeine_Creek_Band.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
         clip { file = media/sound/music/happy-brithday-tuba-Nesrality.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/HowdyDoodyTime.ogg, distanceMax = 650, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/RagtimeDance_ScottJoplin.ogg, distanceMax = 650, reverbFactor = 0.1, volume = 0.7, }
         clip { file = media/sound/music/BetweenSunAndMoon_SilentSight.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, } }
 
     sound eHeliMusicAggressive {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/music/HeliMusicAggressive.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7,}
-        clip { file = media/sound/music/EntryOfTheGladiators.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/CanCanMusic.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, } }
+        clip { file = media/sound/music/EgyptianHeavyMetal_altrusiangracemedia.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7,}
+        clip { file = media/sound/music/RammsteinStyleMetal_GeriArt.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/SevenTwentyBeercules.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/SevenTwentyTheSpark.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/EntranceOfTheGladiators_USMarineBand.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/TheCanCan_Ebunny.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, } }
 
     sound eHeliCrewLaughingAndDrinking {
         category = EHE: Main, loop = true, is3D = true,
@@ -67,8 +70,9 @@ module Base {
 
     sound eHeliMusicHostile {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/music/GoryGory.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/RideOfTheValkyries.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, } }
+        clip { file = media/sound/music/OminousTones_EHE.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/BattleHymnOfTheRepublic_USAFEBand.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/RideOfTheValkyriesRemix_Nesrality.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, } }
 
      sound eheFlare {
          category = EHE: Main, loop = false, is3D = true,

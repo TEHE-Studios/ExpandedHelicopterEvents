@@ -49,7 +49,27 @@ description=
 description=[url=https://github.com/TEHE-Studios/ExpandedHelicopterEvents/blob/main/README.md][img]https://raw.githubusercontent.com/TEHE-Studios/ExpandedHelicopterEvents/main/images/steamToGithub.png[/img][/url]
 description=
 description=
-description=[i]"Between Sun and Moon" by Silent Sight, licensed under CC BY-SA 4.0 ([url=https://creativecommons.org/licenses/by-sa/4.0/]https://creativecommons.org/licenses/by-sa/4.0/[/url]). Converted to OGG.[/i]
+description=[h2]Music Credits:[/h2]
+description=[list]
+description=[*][url=https://freemusicarchive.org/music/silent-sight/the-silent-years/between-sun-and-moon/]"Between Sun And Moon"[/url] by Silent Sight, licensed under [url=https://creativecommons.org/licenses/by-sa/4.0/]CC BY-SA 4.0[/url]. Converted to OGG.
+description=[*][url=https://pixabay.com/music/metal-egyptian-heavy-metal-110423/]"Egyptian Heavy Metal"[/url] by altrusiangracemedia*
+description=[*][url=https://pixabay.com/music/metal-rammstein-style-metal-10726/]"Rammstein style metal"[/url] by GeriArt*
+description=[*][url=https://pixabay.com/music/acoustic-group-the-can-can-421588/]"The Can Can"[/url] by Ebunny*
+description=[*][url=https://pixabay.com/music/modern-classical-richard-wagner-ride-of-the-valkyries-remix-108830/]"Ride Of The Valkyries, Remix"[/url] by Nesrality*
+description=[*][url=https://pixabay.com/music/special-occasions-happy-birthday-tuba-version-117313/]"Happy Birthday - Tuba Version"[/url] by Nesrality*
+description=[*][url=https://pixabay.com/music/traditional-country-banjo-romp-109570/]"Banjo Romp"[/url] by Caffeine_Creek_Band*
+description=[*][url=https://pixabay.com/music/vintage-ragtime-dance-107/]"Ragtime Dance"[/url] by Scott Joplin*
+description=[*][url=https://commons.wikimedia.org/wiki/File:%22The_Battle_Hymn_of_the_Republic%22_US_Air_Force_Band.ogg]"Battle Hymn of the Republic"[/url] by the United States Air Forces in Europe Band (public domain)
+description=[*][url=https://commons.wikimedia.org/wiki/File:Julius_Fu%C4%8D%C3%ADk%27s_%22Entrance_of_the_Gladiators%22,_performed_by_the_U.S._Marine_Band.oga]"Entrance of the Gladiators"[/url] by the United States Marine Band (public domain)
+description=[*]"The Spark" by SevenTwenty / BIERMOET and "Beercules" by SevenTwenty, used with permission
+description=[/list]
+description=[b]Super Weird Edition:[/b]
+description=[list]
+description=[*]Buff Correll - covers of "Take On Me" (a-ha), "Zombie" (The Cranberries), "Bring Me to Life" (Evanescence), "Milkshake" (Kelis) and "I'll Be There for You" (The Rembrandts)
+description=[*]"Helikopter" by Fazlija
+description=[*]"Ass Blast USA" by J. Beans - [url=https://assblast.us/]assblast.us[/url]
+description=[/list]
+description=[i]* Used under the [url=https://pixabay.com/service/license-summary/]Pixabay Content License[/url].[/i]
 description=
 description=[h3]Copyright 2026 shark, Chuckleberry Finn, and TEHE Studios. This item is not authorized for posting on Steam, except under the Steam account named shark, and/or Chuckleberry Finn.[/h3]
 tags=Build 41;Build 42;Framework
