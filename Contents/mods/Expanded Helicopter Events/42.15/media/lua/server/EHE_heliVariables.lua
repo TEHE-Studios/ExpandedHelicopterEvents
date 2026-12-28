@@ -99,6 +99,8 @@ vars.crashing = false
 vars.crashDist = false
 ---@field crashNearby boolean allows crashing over loaded squares
 vars.crashNearby = false
+---@field flightNoiseDelay number updates until the next flight path noise
+vars.flightNoiseDelay = 0
 ---@field stoppedFastForward boolean
 vars.stoppedFastForward = false
 ---@field timeUntilCanAnnounce number

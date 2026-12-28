@@ -237,7 +237,27 @@ function eHelicopter:updateEvent()
 end
 
 
+function eHelicopter:addFlightNoise()
+	if self.flightVolume <= 0 then return end
+	self.flightNoiseDelay = self.flightNoiseDelay - 1
+	if self.flightNoiseDelay > 0 then return end
+	self.flightNoiseDelay = ZombRand(18, 91)
+
+	local heliX, heliY = self:getXYZAsInt()
+	if not heliX or not heliY then return end
+
+	local volumeFactor = 1
+	local soundSquare = getSquare(heliX, heliY, 0)
+	local zoneType = soundSquare and soundSquare:getZoneType()
+	if zoneType and ((zoneType == "Forest") or (zoneType == "DeepForest")) then volumeFactor = 0.75 end
+
+	local radius, volume = math.min(500, (self.flightVolume*2)*volumeFactor), math.min(500, self.flightVolume*volumeFactor)
+	getWorldSoundManager():addSound(nil, heliX, heliY, 0, radius, volume, true, 20, 5)
+end
+
+
 function eHelicopter:updateSubFunctions(thatIsCloseEnough, distToTarget, timeStampMS)
+	self:addFlightNoise()
 	local currentSquare = self:getIsoGridSquare()
 	if not currentSquare then return end
 	--Wake up (Wake up) / Grab a brush and put a little make-up
