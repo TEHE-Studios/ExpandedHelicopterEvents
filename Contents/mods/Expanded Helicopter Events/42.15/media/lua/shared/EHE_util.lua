@@ -271,8 +271,21 @@ end
 ---@param vehicle BaseVehicle
 function util.applyParachuteToCarePackage(vehicle)
 	if vehicle then
+		local x, y = math.floor(vehicle:getX()), math.floor(vehicle:getY())
+		local windAngle = getClimateManager():getWindAngleRadians()
+		local windX, windY = math.cos(windAngle), math.sin(windAngle)
+
+		for d=0, 3 do
+			for dx=-1, 1 do
+				for dy=-1, 1 do
+					local sq = getSquare(math.floor(x+(windX*d)+dx+0.5), math.floor(y+(windY*d)+dy+0.5), 0)
+					if sq and sq:isOutside() then util.flattenGrass(sq) end
+				end
+			end
+		end
+
 		EHE_spawner.request({
-			funcType="item", spawnThis="EHE.EHE_Parachute", x=vehicle:getX(), y=vehicle:getY(), z=0,
+			funcType="item", spawnThis="EHE.EHE_Parachute", x=math.floor(x+(windX*3)+0.5), y=math.floor(y+(windY*3)+0.5), z=0,
 			extraFunctions={"ageInventoryItem"}, processSquare="getOutsideSquareFromAbove" })
 	end
 end
@@ -683,28 +696,9 @@ end
 require("EHE_smokeSystem.lua")
 ---@param vehicle BaseVehicle
 ---@param extraParam table smokeColor
-function util.applyLandingToCarePackage(vehicle, extraParam)
-	if not vehicle then return end
-	local x, y = math.floor(vehicle:getX()), math.floor(vehicle:getY())
-	local windAngle = getClimateManager():getWindAngleRadians()
-	local windX, windY = math.cos(windAngle), math.sin(windAngle)
-
-	for d=0, 3 do
-		local centerX, centerY = x+(windX*d), y+(windY*d)
-		for dx=-1, 1 do
-			for dy=-1, 1 do
-				local sq = getSquare(math.floor(centerX+dx+0.5), math.floor(centerY+dy+0.5), 0)
-				if sq and sq:isOutside() then util.flattenGrass(sq) end
-			end
-		end
-	end
-
-	EHE_spawner.request({
-		funcType="item", spawnThis="EHE.EHE_Parachute", x=math.floor(x+(windX*3)+0.5), y=math.floor(y+(windY*3)+0.5), z=0,
-		extraFunctions={"ageInventoryItem"}, processSquare="getOutsideSquareFromAbove" })
-
+function util.applySmokeToCarePackage(vehicle, extraParam)
 	local smokeColor = extraParam and extraParam.smokeColor
-	if smokeColor then eventSmokeHandler.add(x, y, smokeColor, 0.75) end
+	if vehicle and smokeColor then eventSmokeHandler.add(vehicle:getX(), vehicle:getY(), smokeColor, 0.75) end
 end
 
 

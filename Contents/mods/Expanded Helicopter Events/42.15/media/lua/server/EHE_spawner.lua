@@ -30,7 +30,7 @@ function EHE_spawner.setDictionary()
     EHE_spawner.functionDictionary.applyParachuteToCarePackage = util.applyParachuteToCarePackage
     EHE_spawner.functionDictionary.applyCrashDamageToWorld = util.applyCrashDamageToWorld
     EHE_spawner.functionDictionary.applyCrashStructuralDamage = util.applyCrashStructuralDamage
-    EHE_spawner.functionDictionary.applyLandingToCarePackage = util.applyLandingToCarePackage
+    EHE_spawner.functionDictionary.applySmokeToCarePackage = util.applySmokeToCarePackage
     EHE_spawner.functionDictionary.applyCrashSmoke = util.applyCrashSmoke
 
     EHE_spawner.functionDictionary.applyVehicleMetalKg = function(vehicle)

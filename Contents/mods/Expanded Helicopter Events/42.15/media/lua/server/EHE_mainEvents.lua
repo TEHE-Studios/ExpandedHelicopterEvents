@@ -253,7 +253,7 @@ function eHelicopter:dropCarePackage(fuzz)
 	end
 
 	if returned_sq then
-		local extraFunctions = {"applyFlaresToEvent","applyLandingToCarePackage"}
+		local extraFunctions = {"applyFlaresToEvent","applyParachuteToCarePackage","applySmokeToCarePackage"}
 		if self.addedFunctionsToEvents then
 			local eventFunction = self.currentPresetID.."OnDrop"--self.addedFunctionsToEvents["OnCrash"]
 			if eventFunction then
