@@ -49,7 +49,7 @@ function eventShadowHandler.render(ID)
 
 	getRenderer():renderPoly(texture, sx1/zoom, sy1/zoom, sx2/zoom, sy2/zoom, sx3/zoom, sy3/zoom, sx4/zoom, sy4/zoom, 1, 1, 1, 0.6)
 
-	if getDebug() then
+	if getDebug() and (not eventShadowHandler.hideDebug) then
 		local tx1, ty1 = ISCoordConversion.ToScreen(x - w / 2, y - h / 2, z)
 		getRenderer():renderRect(tx1/zoom, ty1/zoom, w/zoom, h/zoom, 1, 0, 0, 1)
 	end

@@ -15,6 +15,7 @@ presetCore.registerPreset("military_nonhostile",{
 	},
 	crashType = {"SC_UH1HVariant1", "SC_UH1HVariant2", "SC_UH1HVariant3"},
 	scrapItems = {"EHE.UH1HCabinDoorArmy", 1, "EHE.UH1HCrewDoorArmy", 1, "EHE.UH1HSnappedBlade", 1, "Base.ScrapMetal", 5},
+	scrapVehicles = {"UH60GreenTail"},
 	eventSpawnWeight = {10, 0.85, 5},
 	schedulingFactor = {2, 0.7, 1.5},
 	weaponArray = {"EHE_M60"},
@@ -204,6 +205,7 @@ presetCore.registerPreset("military_UH1H_attack_all", {
 	eventStartDayFactor = 0.067,
 	crashType = {"SC_UH1HVariant1", "SC_UH1HVariant2", "SC_UH1HVariant3"},
 	scrapItems = {"EHE.UH1HCabinDoorArmy", 1, "EHE.UH1HCrewDoorArmy", 1, "EHE.UH1HSnappedBlade", 1, "EHE.UH1HHalfSkirt2", 2, "Base.ScrapMetal", 10},
+	scrapVehicles = {"UH60GreenTail"},
 	radioChatter = "AEBS_HostileMilitary",
 	callsigns = {"Warlord", "Executioner", "Purge", "Reaper", "Cleanser", "Terminator"},
 })
@@ -698,6 +700,7 @@ presetCore.registerPreset("deserters", {
 	},
 	crashType = {"SC_UH1HVariant1", "SC_UH1HVariant2", "SC_UH1HVariant3"},
 	scrapItems = {"EHE.UH1HCabinDoorArmy", 1, "EHE.UH1HCrewDoorArmy", 1, "EHE.UH1HSnappedBlade", 1, "EHE.UH1HHalfSkirt2", 2, "Base.ScrapMetal", 10},
+	scrapVehicles = {"UH60GreenTail"},
 	addedFunctionsToEvents = {["OnFlyaway"] = subEvents.dropTrash},
 	crew = {
 		{ outfit = "EHE_DeserterPilot", female = 0 },

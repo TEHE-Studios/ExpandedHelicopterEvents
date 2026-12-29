@@ -43,6 +43,7 @@ function EHE_DebugTestWindow.populateTests()
 	EHE_DebugTestWindow.Tests.checkSquare = EHE_DebugTestWindow.checkSquare
 	EHE_DebugTestWindow.Tests.printEHEIsoPlayers = EHE_DebugTestWindow.printEHEIsoPlayers
 	EHE_DebugTestWindow.Tests["Show Done Events"] = EHE_DebugTestWindow.ToggleShowDone
+	EHE_DebugTestWindow.Tests["Demo Tour"] = EHE_DemoTourWindow.OnOpenPanel
 
 	EHE_DebugTestWindow.Tests["Launch"] = {}
 	for presetID, _ in pairs(presetCore.PRESETS) do
@@ -92,6 +93,258 @@ function EHE_DebugTestWindow:ToggleMoveHeliCloser()
 		self.backgroundColor = EHE_DebugTestWindow.colors.GREEN
 		self.backgroundColorMouseOver = EHE_DebugTestWindow.colors.GREEN_HIGHLIGHT
 	end
+end
+
+
+EHE_DebugTestWindow.demoScenes = {
+	{name="Spiffo's, Louisville", x=12311, y=1942, z=2, presetID="news_Bell206", hour=21, spawnZombies=true},
+	{name="Suburb, Louisville", x=12337, y=3115, z=0, presetID="police_Bell206_fleeing", hour=15, crashIntoBuilding=true},
+	{name="West Point", x=11982, y=6949, z=2, presetID="military_UH1H_patrol_quarantine", hour=10},
+	{name="School", x=11362, y=6797, z=2, presetID="military_CH47_evac", hour=8, spawnZombies=true},
+	{name="Camp", x=10214, y=6801, z=0, presetID="survivors_soldiers_UH1H", hour=19, crashIntoBuilding=true},
+	{name="Factory", x=10603, y=9408, z=2, presetID="jet_bombing_napalm", hour=13, spawnZombies=true},
+	{name="Firehouse", x=8124, y=11745, z=2, presetID="resupply", hour=17},
+	{name="Prison", x=7463, y=11810, z=2, presetID="military_UH1H_attack_undead", hour=23, spawnZombies=true},
+}
+EHE_DebugTestWindow.demoWaitMS = 3000
+EHE_DebugTestWindow.demoDurationMS = 60000
+EHE_DebugTestWindow.demoLoadTimeoutMS = 10000
+EHE_DebugTestWindow.demo = false
+
+
+function EHE_DebugTestWindow.demoTeleport(player, x, y, z)
+	if isClient() then
+		SendCommandToServer("/teleportto "..x..","..y..","..z)
+	else
+		player:teleportTo(x, y, z)
+	end
+end
+
+
+function EHE_DebugTestWindow.demoStop()
+	if not EHE_DebugTestWindow.demo then return end
+	EHE_DebugTestWindow.demo = false
+	eventShadowHandler.hideDebug = false
+	Events.OnTick.Remove(EHE_DebugTestWindow.demoLoop)
+	sendClientCommand("CustomDebugPanel", "demoCancel", {})
+	print("EHE: DEBUG: Demo Tour stopped")
+end
+
+
+function EHE_DebugTestWindow.demoLoop()
+	local demo = EHE_DebugTestWindow.demo
+	local player = getPlayer()
+	if not demo or not player then return end
+
+	local currentTime = getTimeInMillis()
+	local scene = EHE_DebugTestWindow.demoScenes[demo.scene]
+
+	if demo.stage == "teleport" then
+		if EHE_DemoTourWindow.instance then EHE_DemoTourWindow.instance:applyEntries() end
+		scene = EHE_DebugTestWindow.demoScenes[demo.scene]
+		if not scene then
+			EHE_DebugTestWindow.demoStop()
+			return
+		end
+		print("EHE: DEBUG: Demo Tour "..demo.scene.."/"..#EHE_DebugTestWindow.demoScenes..": "..scene.name.." ("..scene.presetID..")")
+		EHE_DebugTestWindow.demoTeleport(player, scene.x+0.5, scene.y+0.5, 0)
+		demo.stage, demo.time = "loading", currentTime
+
+	elseif demo.stage == "loading" then
+		local loaded = getSquare(scene.x, scene.y, 0)
+		if loaded or (demo.time+EHE_DebugTestWindow.demoLoadTimeoutMS <= currentTime) then
+			if scene.z and scene.z > 0 then EHE_DebugTestWindow.demoTeleport(player, scene.x+0.5, scene.y+0.5, scene.z) end
+			if scene.hour then sendClientCommand("CustomDebugPanel", "demoTime", {hour=scene.hour}) end
+			demo.stage, demo.time = "waiting", currentTime
+		end
+
+	elseif demo.stage == "waiting" then
+		demo.spinAngle = demo.spinAngle or player:getDirectionAngle()
+		local spin = math.min(1, (currentTime-demo.time)/EHE_DebugTestWindow.demoWaitMS)
+		player:setDirectionAngle(demo.spinAngle+(spin*360))
+		if demo.time+EHE_DebugTestWindow.demoWaitMS <= currentTime then
+			demo.spinAngle = false
+			sendClientCommand("CustomDebugPanel", "demoLaunch", {presetID=scene.presetID, crashIntoBuilding=scene.crashIntoBuilding, spawnZombies=scene.spawnZombies})
+			demo.stage, demo.time = "running", currentTime
+		end
+
+	elseif demo.stage == "running" then
+		if demo.time+EHE_DebugTestWindow.demoDurationMS <= currentTime then
+			sendClientCommand("CustomDebugPanel", "demoCancel", {})
+			demo.scene = demo.scene+1
+			demo.stage = "teleport"
+		end
+	end
+end
+
+
+function EHE_DebugTestWindow:ToggleDemo()
+	if EHE_DebugTestWindow.demo then
+		EHE_DebugTestWindow.demoStop()
+	else
+		EHE_DebugTestWindow.demo = {scene=1, stage="teleport", time=0}
+		eventShadowHandler.hideDebug = EHE_DemoTourWindow.hideDebugShadow
+		Events.OnTick.Add(EHE_DebugTestWindow.demoLoop)
+	end
+end
+
+
+EHE_DemoTourWindow = ISPanel:derive("EHE_DemoTourWindow")
+EHE_DemoTourWindow.rowHeight = 24
+EHE_DemoTourWindow.hideDebugShadow = true
+
+
+function EHE_DemoTourWindow.OnOpenPanel()
+	if EHE_DemoTourWindow.instance then
+		EHE_DemoTourWindow.instance:setVisible(not EHE_DemoTourWindow.instance:getIsVisible())
+		return
+	end
+	local x = getCore():getScreenWidth()/2 - 395
+	local y = getCore():getScreenHeight()/2 - 160
+	EHE_DemoTourWindow.instance = EHE_DemoTourWindow:new(x, y, 790, 0)
+	EHE_DemoTourWindow.instance:initialise()
+	EHE_DemoTourWindow.instance:addToUIManager()
+	EHE_DemoTourWindow.instance:setVisible(true)
+end
+
+
+function EHE_DemoTourWindow:onPresetChange(combo, scene)
+	scene.presetID = combo:getOptionData(combo:getSelected())
+end
+
+
+function EHE_DemoTourWindow:onHourChange(combo, scene)
+	scene.hour = combo:getOptionData(combo:getSelected())
+end
+
+
+function EHE_DemoTourWindow:onTickChange(index, selected, scene, key)
+	scene[key] = selected
+end
+
+
+function EHE_DemoTourWindow:onHideDebugShadowChange(index, selected)
+	EHE_DemoTourWindow.hideDebugShadow = selected
+	if EHE_DebugTestWindow.demo then eventShadowHandler.hideDebug = selected end
+end
+
+
+function EHE_DemoTourWindow:applyEntries()
+	for _,row in ipairs(self.rows) do
+		local scene = row.scene
+		scene.name = row.name:getText()
+		scene.x = tonumber(row.x:getText()) or scene.x
+		scene.y = tonumber(row.y:getText()) or scene.y
+		scene.z = tonumber(row.z:getText()) or scene.z
+	end
+end
+
+
+function EHE_DemoTourWindow:addEntry(x, y, width, text, onlyNumbers)
+	local entry = ISTextEntryBox:new(tostring(text or ""), x, y, width, EHE_DemoTourWindow.rowHeight-2)
+	entry:initialise()
+	entry:instantiate()
+	if onlyNumbers then entry:setOnlyNumbers(true) end
+	self:addChild(entry)
+	return entry
+end
+
+
+function EHE_DemoTourWindow:onStart()
+	self:applyEntries()
+	EHE_DebugTestWindow.ToggleDemo()
+	self.startButton:setTitle(EHE_DebugTestWindow.demo and "Stop Tour" or "Start Tour")
+end
+
+
+function EHE_DemoTourWindow:createChildren()
+	ISPanel.createChildren(self)
+
+	local presetIDs = {}
+	for presetID, _ in pairs(presetCore.PRESETS) do table.insert(presetIDs, presetID) end
+	table.sort(presetIDs)
+
+	local rowHeight = EHE_DemoTourWindow.rowHeight
+	local y = 10
+	self:addChild(ISLabel:new(10, y, rowHeight, "Name", 1, 1, 1, 1, UIFont.Small, true))
+	self:addChild(ISLabel:new(170, y, rowHeight, "X, Y, Z", 1, 1, 1, 1, UIFont.Small, true))
+	self:addChild(ISLabel:new(340, y, rowHeight, "Event", 1, 1, 1, 1, UIFont.Small, true))
+	self:addChild(ISLabel:new(590, y, rowHeight, "Hour", 1, 1, 1, 1, UIFont.Small, true))
+	self:addChild(ISLabel:new(670, y, rowHeight, "Crash", 1, 1, 1, 1, UIFont.Small, true))
+	self:addChild(ISLabel:new(720, y, rowHeight, "Zombies", 1, 1, 1, 1, UIFont.Small, true))
+	y = y+rowHeight
+
+	self.rows = {}
+	for _,scene in ipairs(EHE_DebugTestWindow.demoScenes) do
+		local row = {scene=scene}
+		row.name = self:addEntry(10, y, 150, scene.name)
+		row.x = self:addEntry(170, y, 60, scene.x, true)
+		row.y = self:addEntry(234, y, 60, scene.y, true)
+		row.z = self:addEntry(298, y, 30, scene.z or 0, true)
+		table.insert(self.rows, row)
+
+		local presetCombo = ISComboBox:new(340, y, 240, rowHeight-2, self, EHE_DemoTourWindow.onPresetChange, scene)
+		presetCombo:initialise()
+		self:addChild(presetCombo)
+		for _,presetID in ipairs(presetIDs) do presetCombo:addOptionWithData(presetID, presetID) end
+		presetCombo:selectData(scene.presetID)
+
+		local hourCombo = ISComboBox:new(590, y, 70, rowHeight-2, self, EHE_DemoTourWindow.onHourChange, scene)
+		hourCombo:initialise()
+		self:addChild(hourCombo)
+		hourCombo:addOptionWithData("-", false)
+		for hour=0, 23 do hourCombo:addOptionWithData(tostring(hour)..":00", hour) end
+		hourCombo:selectData(scene.hour or false)
+
+		local crashTick = ISTickBox:new(680, y+3, 20, 18, "", self, EHE_DemoTourWindow.onTickChange, scene, "crashIntoBuilding")
+		crashTick:initialise()
+		self:addChild(crashTick)
+		crashTick:addOption("")
+		crashTick:setSelected(1, scene.crashIntoBuilding == true)
+
+		local zombieTick = ISTickBox:new(735, y+3, 20, 18, "", self, EHE_DemoTourWindow.onTickChange, scene, "spawnZombies")
+		zombieTick:initialise()
+		self:addChild(zombieTick)
+		zombieTick:addOption("")
+		zombieTick:setSelected(1, scene.spawnZombies == true)
+
+		y = y+rowHeight
+	end
+
+	y = y+10
+	self.startButton = ISButton:new(10, y, 120, rowHeight, EHE_DebugTestWindow.demo and "Stop Tour" or "Start Tour", self, EHE_DemoTourWindow.onStart)
+	self.startButton:initialise()
+	self:addChild(self.startButton)
+
+	local hideTick = ISTickBox:new(140, y+3, 20, 18, "", self, EHE_DemoTourWindow.onHideDebugShadowChange)
+	hideTick:initialise()
+	self:addChild(hideTick)
+	hideTick:addOption("Hide debug shadow box during tour")
+	hideTick:setSelected(1, EHE_DemoTourWindow.hideDebugShadow)
+
+	local closeButton = ISButton:new(self.width-130, y, 120, rowHeight, "Close", self, function(window) window:setVisible(false) end)
+	closeButton:initialise()
+	self:addChild(closeButton)
+
+	self:setHeight(y+rowHeight+10)
+end
+
+
+function EHE_DemoTourWindow:update()
+	ISPanel.update(self)
+	if self.startButton then self.startButton:setTitle(EHE_DebugTestWindow.demo and "Stop Tour" or "Start Tour") end
+end
+
+
+function EHE_DemoTourWindow:new(x, y, width, height)
+	local o = ISPanel:new(x, y, width, height)
+	setmetatable(o, self)
+	self.__index = self
+	o.background = true
+	o.backgroundColor = {r=0, g=0, b=0, a=0.8}
+	o.borderColor = {r=0.4, g=0.4, b=0.4, a=1}
+	o.moveWithMouse = true
+	return o
 end
 
 
