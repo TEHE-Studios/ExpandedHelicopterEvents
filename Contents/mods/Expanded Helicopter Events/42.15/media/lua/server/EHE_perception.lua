@@ -8,7 +8,8 @@ local perception = {}
 
 perception.nightStrength = 0.5
 perception.denseFog = 0.5
-perception.searchlightRadius = 6
+perception.searchlightRadius = 5
+perception.searchlightReach = 6
 perception.minHeardRadius = 30
 perception.maxHeardRadius = 2000
 perception.hearingCooldown = 600
@@ -191,8 +192,9 @@ function eHelicopter:updateSearchlight(distToTarget)
 		return
 	end
 
-	local x, y = self:getXYZAsInt()
-	if not x or not y then return end
+	local heliX, heliY = self:getXYZAsInt()
+	if not heliX or not heliY then return end
+	local x, y = heliX, heliY
 
 	self.searchlightSweep = self.searchlightSweep+1
 	local sweep = self.searchlightSweep
@@ -204,21 +206,26 @@ function eHelicopter:updateSearchlight(distToTarget)
 		if self.lastSeenTarget == self.trueTarget and self:canSeeTarget(self.trueTarget) then
 			x, y = centerX, centerY
 		elseif centerX then
-			local angle = sweep*0.12
-			local reach = perception.searchlightRadius*(1+math.sin(sweep*0.05))
+			local angle = sweep*0.04
+			local reach = perception.searchlightReach*(1+math.sin(sweep*0.015))
 			x, y = centerX+(math.cos(angle)*reach), centerY+(math.sin(angle)*reach)
 		end
 	else
 		local headingX, headingY = 1, 0
 		if self.lastMovement then headingX, headingY = util.Vector3GetX(self.lastMovement), util.Vector3GetY(self.lastMovement) end
-		local angle = math.atan2(headingY, headingX)+(math.sin(sweep*0.15)*1.1)
-		local reach = 8+(math.sin(sweep*0.35)*3)
+		local angle = math.atan2(headingY, headingX)+(math.sin(sweep*0.05)*1.1)
+		local reach = 8+(math.sin(sweep*0.11)*3)
 		x, y = x+(math.cos(angle)*reach), y+(math.sin(angle)*reach)
+	end
+	local dx, dy = x-heliX, y-heliY
+	local reach = math.sqrt((dx*dx)+(dy*dy))
+	if reach > eventLightHandler.maxReach then
+		x, y = heliX+(dx/reach*eventLightHandler.maxReach), heliY+(dy/reach*eventLightHandler.maxReach)
 	end
 	x, y = math.floor(x+0.5), math.floor(y+0.5)
 
 	self.searchlightX, self.searchlightY = x, y
-	eventLightHandler:setSearchlight(self.ID, x, y)
+	eventLightHandler:setSearchlight(self.ID, x, y, heliX, heliY)
 end
 
 

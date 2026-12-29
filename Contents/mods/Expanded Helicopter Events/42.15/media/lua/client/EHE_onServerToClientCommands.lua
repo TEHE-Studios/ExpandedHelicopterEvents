@@ -62,6 +62,7 @@ function eventShadowHandler.updateForPlayer(player)
 end
 Events.OnPreUIDraw.Add(eventShadowHandler.updateForPlayer)
 Events.OnPreUIDraw.Add(eventSmokeHandler.render)
+Events.OnPreUIDraw.Add(eventLightHandler.renderSearchlights)
 Events.OnTick.Add(eventLightHandler.update)
 
 
@@ -306,7 +307,7 @@ local function onServerCommand(_module, _command, _data)
 
 	elseif _module == "eventLightHandler" then
 		if _command == "setSearchlight" then
-			eventLightHandler:setSearchlight(_data.ID, _data.x, _data.y)
+			eventLightHandler:setSearchlight(_data.ID, _data.x, _data.y, _data.heliX, _data.heliY)
 		elseif _command == "flash" then
 			eventLightHandler:flash(_data.x, _data.y, _data.radius)
 		end
