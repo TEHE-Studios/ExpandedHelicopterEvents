@@ -14,10 +14,10 @@ module Base {
 
     sound IceCreamFlyBy {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/vehicle_cream1.ogg, distanceMax = 500, volume = 2.0, reverbFactor = 0.1, }
-        clip { file = media/sound/vehicle_cream2.ogg, distanceMax = 500, volume = 2.0, reverbFactor = 0.1, }
-        clip { file = media/sound/vehicle_cream3.ogg, distanceMax = 500, volume = 2.0, reverbFactor = 0.1, }
-        clip { file = media/sound/vehicle_cream4.ogg, distanceMax = 500, volume = 2.0, reverbFactor = 0.1, } }
+        clip { file = media/sound/vehicle_cream1.ogg, distanceMin = 100, distanceMax = 500, volume = 2.0, reverbFactor = 0.1, }
+        clip { file = media/sound/vehicle_cream2.ogg, distanceMin = 100, distanceMax = 500, volume = 2.0, reverbFactor = 0.1, }
+        clip { file = media/sound/vehicle_cream3.ogg, distanceMin = 100, distanceMax = 500, volume = 2.0, reverbFactor = 0.1, }
+        clip { file = media/sound/vehicle_cream4.ogg, distanceMin = 100, distanceMax = 500, volume = 2.0, reverbFactor = 0.1, } }
 
     sound sockThiefSniff {
         category = EHE-Weird: Voice Lines, loop = false, is3D = true,
@@ -25,28 +25,28 @@ module Base {
 
     sound AlienUFOFlight {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/alien_ufo_flight.ogg, distanceMax = 500, volume = 0.4, reverbFactor = 0.1, } }
+        clip { file = media/sound/alien_ufo_flight.ogg, distanceMin = 100, distanceMax = 500, volume = 0.4, reverbFactor = 0.1, } }
 
     /*credit: Austin Lim, https://www.youtube.com/watch?v=uWV-iwIists*/
     sound RedNeckAlienUFOFlight {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/redneckUFO.ogg, distanceMax = 500, volume = 0.4, reverbFactor = 0.1, } }
+        clip { file = media/sound/redneckUFO.ogg, distanceMin = 100, distanceMax = 500, volume = 0.4, reverbFactor = 0.1, } }
 
     sound buffcorrell {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/buffcorrellKelisMilkshake.ogg, distanceMax = 750, volume = 2.0, }
-        clip { file = media/sound/buffcorrellAHATakeOnMe.ogg, distanceMax = 750, volume = 2.0, }
-        clip { file = media/sound/buffcorrellCranberriesZombie.ogg, distanceMax = 750, volume = 2.0, }
-        clip { file = media/sound/buffcorrellEvanescenceWakeMeUpInside.ogg, distanceMax = 750, volume = 2.0, }
-        clip { file = media/sound/buffcorrellFriendsThemeSong.ogg, distanceMax = 750, volume = 2.0, } }
+        clip { file = media/sound/buffcorrellKelisMilkshake.ogg, distanceMin = 100, distanceMax = 750, volume = 2.0, }
+        clip { file = media/sound/buffcorrellAHATakeOnMe.ogg, distanceMin = 100, distanceMax = 750, volume = 2.0, }
+        clip { file = media/sound/buffcorrellCranberriesZombie.ogg, distanceMin = 100, distanceMax = 750, volume = 2.0, }
+        clip { file = media/sound/buffcorrellEvanescenceWakeMeUpInside.ogg, distanceMin = 100, distanceMax = 750, volume = 2.0, }
+        clip { file = media/sound/buffcorrellFriendsThemeSong.ogg, distanceMin = 100, distanceMax = 750, volume = 2.0, } }
 
     sound JangleBalls {
        category = Vehicle, loop = true, is3D = true,
-       clip { file = media/sound/jangleballs.ogg, distanceMax = 750, reverbFactor = 0.1, } }
+       clip { file = media/sound/jangleballs.ogg, distanceMin = 100, distanceMax = 750, reverbFactor = 0.1, } }
 
     sound Helikopter {
        category = Vehicle, loop = true, is3D = true,
-       clip { file = media/sound/Helikopter.ogg, distanceMax = 750, reverbFactor = 0.1, } }
+       clip { file = media/sound/Helikopter.ogg, distanceMin = 100, distanceMax = 750, reverbFactor = 0.1, } }
 
 	sound ZombieLick {
 		category = Zombie, loop = false, is3D = true,
@@ -55,7 +55,7 @@ module Base {
 
     sound assBlastUSA {
         category = EHE-Weird: Voice Lines, loop = true, is3D = true,
-        clip { file = media/sound/assblastusa.ogg, distanceMax = 750, volume = 0.5, reverbFactor = 0.1, } }
+        clip { file = media/sound/assblastusa.ogg, distanceMin = 100, distanceMax = 750, volume = 0.5, reverbFactor = 0.1, } }
 
 
     sound IRS1 {

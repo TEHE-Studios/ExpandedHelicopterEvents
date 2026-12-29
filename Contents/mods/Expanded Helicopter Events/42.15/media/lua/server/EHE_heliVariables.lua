@@ -17,6 +17,9 @@ vars.hoverOnTargetDuration = false
 vars.searchForTargetDuration = 30000
 vars.shadow = true
 vars.shadowTexture = "helicopter_shadow"
+vars.searchlight = false
+vars.hearing = false
+vars.orbitRadius = false
 vars.markerColor = { r=1, g=1, b=1}
 vars.eventMarkerIcon = "media/ui/helievent.png"
 vars.crashType = { "UH60GreenFuselage"}
@@ -101,6 +104,22 @@ vars.crashDist = false
 vars.crashNearby = false
 ---@field flightNoiseDelay number updates until the next flight path noise
 vars.flightNoiseDelay = 0
+---@field searchlightX number|boolean ground X lit by the searchlight
+vars.searchlightX = false
+---@field searchlightY number|boolean ground Y lit by the searchlight
+vars.searchlightY = false
+---@field searchlightSweep number
+vars.searchlightSweep = 0
+---@field lastHeardTime number timestamp of the last sound investigated
+vars.lastHeardTime = -1
+---@field orbiting boolean
+vars.orbiting = false
+---@field lastSeenTarget IsoObject|boolean
+vars.lastSeenTarget = false
+---@field lastSeenX number|boolean
+vars.lastSeenX = false
+---@field lastSeenY number|boolean
+vars.lastSeenY = false
 ---@field stoppedFastForward boolean
 vars.stoppedFastForward = false
 ---@field timeUntilCanAnnounce number

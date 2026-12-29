@@ -6,6 +6,8 @@ local heatMap = require("EHE_heatMap.lua")
 local pseudoSquare = require("EHE_pseudoSquare.lua")
 local announcerCore = require("EHE_announcersCore.lua")
 local util = require("EHE_util.lua")
+require("EHE_perception.lua")
+local targeting = require("EHE_targeting.lua")
 
 
 function eHelicopter:updateEvent()
@@ -35,18 +37,21 @@ function eHelicopter:updateEvent()
 
 	local timeStampMS = getGametimeTimestamp()
 	local thatIsCloseEnough = ((self.topSpeedFactor*self.speed)*tonumber(math.max(1, getGameSpeed())))+4
+	self:updatePlayerTargets(timeStampMS)
 	local distanceToTrueTarget = self:getDistanceToIsoObject(self.trueTarget)
 
 	--if trueTarget is within range
 	if self.state ~= "goHome" and distanceToTrueTarget and (distanceToTrueTarget <= (self.attackDistance*4)) then
 		--if trueTarget is outside then sync targets
-		if self.trueTarget:isOutside() then
+		if self:canSeeTarget(self.trueTarget, distanceToTrueTarget) then
 			if (distanceToTrueTarget <= self.attackDistance*2) then
-				if (self.target ~= self.trueTarget) then
+				if (self.target ~= self.trueTarget) and (not self.orbiting) then
 					self.target = self.trueTarget
+					targeting.registerVisit(self.trueTarget)
 					eventSoundHandler:playEventSound(self, "foundTarget")
 					--[[DEBUG]] print(" -- EHE: "..self:heliToString().."  -found target outside: "..tostring(self.target))
 				end
+				self.lastSeenTarget, self.lastSeenX, self.lastSeenY = self.trueTarget, self.trueTarget:getX(), self.trueTarget:getY()
 				self.timeSinceLastSeenTarget = timeStampMS
 			end
 		else
@@ -63,13 +68,14 @@ function eHelicopter:updateEvent()
 				end
 				local randOffset = {-offset,offset}
 
-				local tx = self.trueTarget:getX()
+				local lastX, lastY = self:getLastSeenXY()
+				local tx = lastX
 				--50% chance to offset x
 				if ZombRand(1,101) <= 50 then
 					--pick from randOffset, 50% negative or positive
 					tx = tx+randOffset[ZombRand(1,#randOffset+1)]
 				end
-				local ty = self.trueTarget:getY()
+				local ty = lastY
 				--50% chance to offset y
 				if ZombRand(1,101) <= 50 then
 					--pick from randOffset, 50% negative or positive
@@ -160,7 +166,11 @@ function eHelicopter:updateEvent()
 
 	if (self.state == "gotoTarget") then
 
-		if (distToTarget <= (thatIsCloseEnough)) then
+		if self.orbitRadius and (type(self.hoverOnTargetDuration)=="number") and (self.hoverOnTargetDuration>0) and (distToTarget <= self.orbitRadius*3) then
+			self.orbiting = true
+		end
+
+		if (distToTarget <= (thatIsCloseEnough)) or self.orbiting then
 			self.state = "arrived"
 			if self.addedFunctionsToEvents then
 				local eventFunction = self.addedFunctionsToEvents["OnArrive"]
@@ -180,7 +190,7 @@ function eHelicopter:updateEvent()
 	--if (self.state == "arrived" or self.state == "gotoTarget") and (distToTarget <= thatIsCloseEnough*1.5) then
 	if self.state == "arrived" then
 		if self.hoverOnTargetDuration~=false and type(self.hoverOnTargetDuration)=="number" and self.hoverOnTargetDuration>0 then
-			if (distToTarget > math.max(1.6,thatIsCloseEnough/2)) then
+			if (distToTarget > math.max(1.6,thatIsCloseEnough/2)) and (not self.orbiting) then
 				self.state = "gotoTarget"
 			else
 				eventSoundHandler:playEventSound(self, "hoverOverTarget", nil, true)
@@ -190,9 +200,11 @@ function eHelicopter:updateEvent()
 				end
 				--[DEBUG]] if getDebug() then print("hovering near target: "..tostring(self.hoverOnTargetDuration).." "..self:heliToString()) end
 
-				self.hoverOnTargetDuration = self.hoverOnTargetDuration-math.max(10,(10*math.max(1, getGameSpeed())))
-				if self.hoverOnTargetDuration <= 0 then self.hoverOnTargetDuration = false end
-				preventMovement=true
+				if (not self.orbiting) or self:isOnOrbit() then
+					self.hoverOnTargetDuration = self.hoverOnTargetDuration-math.max(10,(10*math.max(1, getGameSpeed())))
+					if self.hoverOnTargetDuration <= 0 then self.hoverOnTargetDuration = false end
+				end
+				if self.orbitRadius and self:orbitTarget() then self.orbiting = true else preventMovement=true end
 			end
 		else
 
@@ -202,6 +214,7 @@ function eHelicopter:updateEvent()
 				self:hoverAndFlyOverReport(" - FLEW-OVER: "..debugTargetText)
 			end
 
+			self.orbiting = false
 			eventSoundHandler:playEventSound(self, "hoverOverTarget",nil, nil, true)
 			eventSoundHandler:playEventSound(self, "flyOverTarget")
 
@@ -214,7 +227,7 @@ function eHelicopter:updateEvent()
 	end
 
 	local lockOn = true
-	if self.state ~= "gotoTarget" then lockOn = false end
+	if (self.state ~= "gotoTarget") and (not self.orbiting) then lockOn = false end
 
 	--if it's ok to move do so, and update the shadow's position
 	if not preventMovement then self:move(lockOn, true) end
@@ -253,6 +266,8 @@ function eHelicopter:addFlightNoise()
 
 	local radius, volume = math.min(500, (self.flightVolume*2)*volumeFactor), math.min(500, self.flightVolume*volumeFactor)
 	getWorldSoundManager():addSound(nil, heliX, heliY, 0, radius, volume, true, 20, 5)
+
+	if soundSquare then util.triggerCarAlarms(heliX, heliY, self.flightVolume*0.3, 20) end
 end
 
 
@@ -322,6 +337,8 @@ function eHelicopter:updateSubFunctions(thatIsCloseEnough, distToTarget, timeSta
 	if self.shadow==true then
 		eventShadowHandler:setShadowPos(self.ID, self.shadowTexture, currentSquare:getX(),currentSquare:getY(),currentSquare:getZ())
 	end
+
+	self:updateSearchlight(distToTarget)
 
 	if self.flightVolume>0 then
 		local volumeFactor = 1

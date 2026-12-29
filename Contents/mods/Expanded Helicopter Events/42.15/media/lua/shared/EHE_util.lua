@@ -606,14 +606,112 @@ function util.applyCrashStructuralDamage(vehicle, extraParam)
 			local vAlong = vdx*headingX + vdy*headingY
 			local vAcross = vdx*acrossX + vdy*acrossY
 			if vAlong >= -util.crashSmearTailLength and vAlong <= util.crashSmearLength and math.abs(vAcross) <= util.crashSmearWidth then
-				for p=0, nearbyVehicle:getPartCount()-1 do
-					local nearbyVehiclePart = nearbyVehicle:getPartByIndex(p)
-					if nearbyVehiclePart then nearbyVehiclePart:setCondition(0) end
+				local nearbyVehicleSquare = nearbyVehicle:getSquare()
+				if not util.applyBurntVehicle(nearbyVehicle) then
+					for p=0, nearbyVehicle:getPartCount()-1 do
+						local nearbyVehiclePart = nearbyVehicle:getPartByIndex(p)
+						if nearbyVehiclePart then nearbyVehiclePart:setCondition(0) end
+					end
 				end
-				IsoFireManager.StartFire(getCell(), nearbyVehicle:getSquare(), true, ZombRand(200,450))
+				if nearbyVehicleSquare then IsoFireManager.StartFire(getCell(), nearbyVehicleSquare, true, ZombRand(200,450)) end
 			end
 		end
 	end
+end
+
+
+util.burntVehicleExceptions = { CarLuxury="LuxuryCarBurnt", CarTaxi="TaxiBurnt", PickUpTruck="PickupBurnt", VanAmbulance="AmbulanceBurnt", CarLights="NormalCarBurntPolice", StepVan="VanBurnt" }
+util.defaultBurntVehicle = "Base.CarNormalBurnt"
+
+---@param vehicle BaseVehicle
+function util.getBurntVehicleScript(vehicle)
+	local module, name = string.match(vehicle:getScriptName(), "^(.-)%.(.+)$")
+	while name and name ~= "" do
+		local burntScript = module.."."..(util.burntVehicleExceptions[name] or (name.."Burnt"))
+		if getScriptManager():getVehicle(burntScript) then return burntScript end
+		local shorter = string.gsub(name, "_[^_]*$", "")
+		if shorter == name then shorter = string.gsub(name, "%d+$", "") end
+		if shorter == name then shorter = string.gsub(name, "%u[^%u]*$", "") end
+		if shorter == name then break end
+		name = shorter
+	end
+	return util.defaultBurntVehicle
+end
+
+
+---@param vehicle BaseVehicle
+---@return boolean
+function util.applyBurntVehicle(vehicle)
+	if (not vehicle) or vehicle:isBurnt() or vehicle:hasPassenger() or (not vehicle:getPartById("Engine")) then return false end
+	local x, y = math.floor(vehicle:getX()), math.floor(vehicle:getY())
+	local burntScript = util.getBurntVehicleScript(vehicle)
+	vehicle:permanentlyRemove()
+	EHE_spawner.request({ funcType="vehicle", spawnThis=burntScript, x=x, y=y, z=0 })
+	return true
+end
+
+
+---@param radius number
+---@param chance number percent per alarmed vehicle
+function util.triggerCarAlarms(x, y, radius, chance)
+	if not x or not y or not radius or radius <= 0 then return end
+	local vehicleIterator = getCell():getVehicles():iterator()
+	while vehicleIterator:hasNext() do
+		local vehicle = vehicleIterator:next()
+		if vehicle and vehicle:isAlarmed() and (IsoUtils.DistanceTo(x, y, vehicle:getX(), vehicle:getY()) <= radius) and (ZombRand(100) < chance) then
+			vehicle:triggerAlarm()
+		end
+	end
+end
+
+
+---@param sq IsoGridSquare
+function util.flattenGrass(sq)
+	if not sq or sq:isWaterSquare() then return end
+	local objects = sq:getObjects()
+	for i=objects:size(),1,-1 do
+		local o = objects:get(i-1)
+		local sprite = o:getSprite()
+		if sprite and (sprite:getProperties():has(IsoFlagType.canBeRemoved) or (sprite:getName() and luautils.stringStarts(sprite:getName(), "blends_grassoverlays"))) then
+			sq:transmitRemoveItemFromSquare(o)
+		end
+	end
+	sq:removeGrass()
+end
+
+
+require("EHE_smokeSystem.lua")
+---@param vehicle BaseVehicle
+---@param extraParam table smokeColor
+function util.applyLandingToCarePackage(vehicle, extraParam)
+	if not vehicle then return end
+	local x, y = math.floor(vehicle:getX()), math.floor(vehicle:getY())
+	local windAngle = getClimateManager():getWindAngleRadians()
+	local windX, windY = math.cos(windAngle), math.sin(windAngle)
+
+	for d=0, 3 do
+		local centerX, centerY = x+(windX*d), y+(windY*d)
+		for dx=-1, 1 do
+			for dy=-1, 1 do
+				local sq = getSquare(math.floor(centerX+dx+0.5), math.floor(centerY+dy+0.5), 0)
+				if sq and sq:isOutside() then util.flattenGrass(sq) end
+			end
+		end
+	end
+
+	EHE_spawner.request({
+		funcType="item", spawnThis="EHE.EHE_Parachute", x=math.floor(x+(windX*3)+0.5), y=math.floor(y+(windY*3)+0.5), z=0,
+		extraFunctions={"ageInventoryItem"}, processSquare="getOutsideSquareFromAbove" })
+
+	local smokeColor = extraParam and extraParam.smokeColor
+	if smokeColor then eventSmokeHandler.add(x, y, smokeColor, 0.75) end
+end
+
+
+---@param vehicle BaseVehicle
+function util.applyCrashSmoke(vehicle)
+	if not vehicle then return end
+	eventSmokeHandler.add(vehicle:getX(), vehicle:getY(), eventSmokeHandler.colors.crash, 6)
 end
 
 

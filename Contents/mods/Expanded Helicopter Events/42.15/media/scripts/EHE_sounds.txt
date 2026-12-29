@@ -2,43 +2,43 @@ module Base {
 
     sound eHelicopter {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/helicopter_and_planes/heli_loop.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
+        clip { file = media/sound/helicopter_and_planes/heli_loop.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
 
     sound eJetFlight {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/helicopter_and_planes/jet_loop.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
+        clip { file = media/sound/helicopter_and_planes/jet_loop.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
 
     sound eLargePropPlane {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/helicopter_and_planes/propplane_loop.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.5, } }
+        clip { file = media/sound/helicopter_and_planes/propplane_loop.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.5, } }
 
     sound eSmallPropPlane {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/helicopter_and_planes/propplane_loop.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.5, } }
+        clip { file = media/sound/helicopter_and_planes/propplane_loop.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.5, } }
 
     sound ePioneerDrone {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/helicopter_and_planes/pioneerdrone_loop.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.1, } }
+        clip { file = media/sound/helicopter_and_planes/pioneerdrone_loop.ogg, distanceMin = 40, distanceMax = 800, reverbFactor = 0.1, volume = 0.1, } }
 
     sound eMiliHeli {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/helicopter_and_planes/militaryheli_loop.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
+        clip { file = media/sound/helicopter_and_planes/militaryheli_loop.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
     
     sound eMiliHeliCargo {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/helicopter_and_planes/heavyheli_mono_loop.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
+        clip { file = media/sound/helicopter_and_planes/heavyheli_mono_loop.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
     
     sound eMiliHeliDistant {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/helicopter_and_planes/militaryheli_distant_loop.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.5, } }
+        clip { file = media/sound/helicopter_and_planes/militaryheli_distant_loop.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.5, } }
     
     sound eHeliPoliceWarning {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/crashes_bombs_misc/PoliceEmergencyWarning.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
+        clip { file = media/sound/crashes_bombs_misc/PoliceEmergencyWarning.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
 
     sound eHeliPoliceSiren {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/crashes_bombs_misc/policehelicoptersiren.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
+        clip { file = media/sound/crashes_bombs_misc/policehelicoptersiren.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 1.0, } }
         
     sound eAirRaid {
         category = EHE: Main, loop = true, is3D = true,
@@ -46,23 +46,23 @@ module Base {
 
     sound eHeliMusicPassive {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/music/banjo-romp-Caffeine_Creek_Band.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/happy-brithday-tuba-Nesrality.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/RagtimeDance_ScottJoplin.ogg, distanceMax = 650, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/BetweenSunAndMoon_SilentSight.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, } }
+        clip { file = media/sound/music/banjo-romp-Caffeine_Creek_Band.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/happy-brithday-tuba-Nesrality.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/RagtimeDance_ScottJoplin.ogg, distanceMin = 100, distanceMax = 650, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/BetweenSunAndMoon_SilentSight.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, } }
 
     sound eHeliMusicAggressive {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/music/EgyptianHeavyMetal_altrusiangracemedia.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7,}
-        clip { file = media/sound/music/RammsteinStyleMetal_GeriArt.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/SevenTwentyBeercules.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/SevenTwentyTheSpark.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/EntranceOfTheGladiators_USMarineBand.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/TheCanCan_Ebunny.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, } }
+        clip { file = media/sound/music/EgyptianHeavyMetal_altrusiangracemedia.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7,}
+        clip { file = media/sound/music/RammsteinStyleMetal_GeriArt.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/SevenTwentyBeercules.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/SevenTwentyTheSpark.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/EntranceOfTheGladiators_USMarineBand.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/TheCanCan_Ebunny.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, } }
 
     sound eHeliCrewLaughingAndDrinking {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/crashes_bombs_misc/HeliLaughingDrinking.ogg, distanceMax = 300, reverbFactor = 0.1, volume = 0.2, } }
+        clip { file = media/sound/crashes_bombs_misc/HeliLaughingDrinking.ogg, distanceMin = 40, distanceMax = 300, reverbFactor = 0.1, volume = 0.2, } }
 
      sound eHeliDumpTrash {
          category = EHE: Main, loop = false, is3D = true,
@@ -70,9 +70,9 @@ module Base {
 
     sound eHeliMusicHostile {
         category = EHE: Main, loop = true, is3D = true,
-        clip { file = media/sound/music/OminousTones_EHE.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/BattleHymnOfTheRepublic_USAFEBand.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
-        clip { file = media/sound/music/RideOfTheValkyriesRemix_Nesrality.ogg, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, } }
+        clip { file = media/sound/music/OminousTones_EHE.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/BattleHymnOfTheRepublic_USAFEBand.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, }
+        clip { file = media/sound/music/RideOfTheValkyriesRemix_Nesrality.ogg, distanceMin = 100, distanceMax = 800, reverbFactor = 0.1, volume = 0.7, } }
 
      sound eheFlare {
          category = EHE: Main, loop = false, is3D = true,

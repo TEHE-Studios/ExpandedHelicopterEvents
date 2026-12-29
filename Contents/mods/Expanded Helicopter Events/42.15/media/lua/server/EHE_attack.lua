@@ -3,6 +3,10 @@ local isoRangeScan = require("EHE_IsoRangeScan.lua")
 local eventSoundHandler = require("EHE_sounds.lua")
 local util = require("EHE_util.lua")
 local weaponStats = require("EHE_weaponStats.lua")
+local perception = require("EHE_perception.lua")
+local targeting = require("EHE_targeting.lua")
+require("EHE_lightSystem.lua")
+require("EHE_smokeSystem.lua")
 
 local function compressTableOfNils(table)
 	local n = #table
@@ -170,6 +174,8 @@ function eHelicopter:fireOn(targetHostile, soundDelay)
 	local ehX, ehY, _ = self:getXYZAsInt()
 	--virtual sound event to attract zombies
 	getWorldSoundManager():addSound(nil, ehX, ehY, 0, weapon.soundRadius, 30, true, 15, 10)
+
+	if perception.isNight() then eventLightHandler:flash(ehX, ehY, 5) end
 
 	local chance = weapon.hitChance
 	local damage = (weapon.minDamage+((ZombRand(0,101)/100)*(weapon.maxDamage-weapon.minDamage)))*weapon.projectileCount*weaponStats.damageScale
@@ -411,7 +417,13 @@ function eHelicopter:fireExplosive(weapon, targetSquare)
 	eventSoundHandler:playEventSound(self, weapon.impactSound, impactSquare)
 	getWorldSoundManager():addSound(nil, x, y, z, weapon.soundRadius, 100, true, 15, 10)
 
-	if weapon.firePower > 0 then IsoFireManager.explode(getCell(), impactSquare, weapon.firePower) end
+	if weapon.firePower > 0 then
+		IsoFireManager.explode(getCell(), impactSquare, weapon.firePower)
+		eventSmokeHandler.add(x, y, eventSmokeHandler.colors.burning, 1)
+	end
+
+	if perception.isNight() then eventLightHandler:flash(x, y, blastRadius+4) end
+	util.triggerCarAlarms(x, y, blastRadius*6, 100)
 
 	local squares = isoRangeScan.getIsoRange(impactSquare, 1)
 	for k,sq in pairs(squares) do
@@ -435,11 +447,15 @@ function eHelicopter:fireExplosive(weapon, targetSquare)
 	local vehicles = isoRangeScan.getVehiclesInRange(impactSquare, blastRadius+1)
 	for i=1, #vehicles do
 		local vehicle = vehicles[i]
-		for p=1, 3 do
-			local part = returnValidPartById(vehicle, vehicleParts[ZombRand(#vehicleParts)+1])
-			if part then
-				part:damage(maxDamage/3)
-				vehicle:transmitPartCondition(part)
+		if (weapon.firePower > 0) and (IsoUtils.DistanceTo(vehicle:getX(), vehicle:getY(), x, y) <= blastRadius/2) then
+			util.applyBurntVehicle(vehicle)
+		else
+			for p=1, 3 do
+				local part = returnValidPartById(vehicle, vehicleParts[ZombRand(#vehicleParts)+1])
+				if part then
+					part:damage(maxDamage/3)
+					vehicle:transmitPartCondition(part)
+				end
 			end
 		end
 	end
@@ -455,7 +471,12 @@ function eHelicopter:attackScan(location, targetType, weapon)
 	end
 
 	weapon = weapon or self.currentWeapon or weaponStats.get("EHE_Default")
-	local fractalObjectsFound = isoRangeScan.getHumanoidsInFractalRange(location, weapon.scope, weapon.spread, targetType, self.hostilePredicate)
+	local hostilePredicate = function(foundObj)
+		if instanceof(foundObj, "IsoPlayer") and (not self:canSeeTarget(foundObj)) then return false end
+		if instanceof(foundObj, "IsoZombie") and (not self:hostilePreferenceIncludes("IsoGameCharacter")) and (targeting.npcStance(foundObj) == "friendly") then return false end
+		return (not self.hostilePredicate) or self.hostilePredicate(foundObj)
+	end
+	local fractalObjectsFound = isoRangeScan.getHumanoidsInFractalRange(location, weapon.scope, weapon.spread, targetType, hostilePredicate)
 	local objectsToFireOn = {}
 
 	for fractalIndex=1, #fractalObjectsFound do

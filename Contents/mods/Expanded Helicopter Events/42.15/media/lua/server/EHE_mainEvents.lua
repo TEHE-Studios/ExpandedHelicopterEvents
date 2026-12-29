@@ -54,7 +54,7 @@ function eHelicopter:crash()
 				headingX, headingY = util.Vector3GetX(self.lastMovement), util.Vector3GetY(self.lastMovement)
 			end
 
-			local extraFunctions = {"applyCrashOnVehicle","applyCrashDamageToWorld","applyCrashStructuralDamage"}
+			local extraFunctions = {"applyCrashOnVehicle","applyCrashDamageToWorld","applyCrashStructuralDamage","applyCrashSmoke"}
 			if not EHE_spawner.functionDictionary then EHE_spawner.setDictionary() end
 			local onCrashID = self.currentPresetID .. "OnCrash"
 			if EHE_spawner.functionDictionary[onCrashID] then
@@ -87,6 +87,7 @@ function eHelicopter:crash()
 			self:spawnDeadCrew()
 
 			getWorldSoundManager():addSound(nil, heliX, heliY, 0, 175, 300, true, 0, 25)
+			util.triggerCarAlarms(heliX, heliY, 60, 100)
 			eventSoundHandler:playEventSound(self, "crashEvent")
 			eventMarkerHandler.setOrUpdate(getRandomUUID(), "media/ui/crash.png", 3500, heliX, heliY, self.markerColor, true)
 
@@ -252,7 +253,7 @@ function eHelicopter:dropCarePackage(fuzz)
 	end
 
 	if returned_sq then
-		local extraFunctions = {"applyFlaresToEvent"}
+		local extraFunctions = {"applyFlaresToEvent","applyLandingToCarePackage"}
 		if self.addedFunctionsToEvents then
 			local eventFunction = self.currentPresetID.."OnDrop"--self.addedFunctionsToEvents["OnCrash"]
 			if eventFunction then
@@ -262,7 +263,7 @@ function eHelicopter:dropCarePackage(fuzz)
 
 		EHE_spawner.request({
 			funcType="vehicle", spawnThis=carePackage, x=heliX, y=heliY, z=0,
-			extraFunctions=extraFunctions, processSquare="getOutsideSquareFromAbove" })
+			extraFunctions=extraFunctions, extraParam={smokeColor=self.markerColor}, processSquare="getOutsideSquareFromAbove" })
 
 		--[[DEBUG]] print("EHE: "..carePackage.." dropped: "..heliX..", "..heliY)
 		eventSoundHandler:playEventSound(self, "droppingPackage")

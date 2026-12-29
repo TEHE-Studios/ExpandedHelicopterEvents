@@ -19,6 +19,17 @@ link4 = Cytt's BuyMeACoffee = https://buymeacoffee.com/cytt,
 - Crashes now tear through buildings, roofs, and upper floors.
 - New outfits for helicopter crews.
 - Music has been remastered.
+- Tweaked helicopter spotting logic.
+- Helicopters now hear gunfire and alarms and come to investigate.
+- Searchlights at night and in heavy fog!
+- Hovering helicopters circle their target and search where you were last seen.
+- Muzzle flashes light up the night.
+- Supply drops land with colored smoke and a parachute, crash sites smoulder.
+- Crashes and napalm leave burnt-out cars and set off car alarms - low flyovers can too.
+- Crash sites and supply drops are marked on your map, helicopters show on the map and minimap.
+- Helicopters in flight carry on after saving and reloading.
+- Multiplayer: helicopters take turns visiting players, and switch targets when theirs leaves or dies.
+- Bandits: zombie-hunting helicopters spare friendly NPCs.
 
 Super Weird Edition:
 - New HD textures for the IRS, Spiffo, and Santa helicopters.

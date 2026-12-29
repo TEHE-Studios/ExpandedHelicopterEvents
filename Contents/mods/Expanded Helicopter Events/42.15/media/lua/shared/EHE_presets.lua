@@ -3,6 +3,9 @@ local subEvents = require("EHE_presetSubEvents.lua")
 
 -- The military will warn the public, drop flyers, perform some evacuations, engage zombies, and later falter and disintegrate
 presetCore.registerPreset("military_nonhostile",{
+	searchlight = true,
+	hearing = true,
+	orbitRadius = 12,
 	announcerVoice = true,
 	forScheduling = true,
 	crew = {
@@ -163,6 +166,9 @@ presetCore.registerPreset("military_UH1H_deserters", {
 
 -- The military will now begin shooting anyone they see
 presetCore.registerPreset("military_hostile", {
+	searchlight = true,
+	hearing = true,
+	orbitRadius = 12,
 	announcerVoice = true,
 	forScheduling = true,
 	crew = {
@@ -399,6 +405,9 @@ presetCore.registerPreset("jet_bombing_napalm", {
 
 -- News here to emulate the vanilla helicopter
 presetCore.registerPreset("news_Bell206", {
+	searchlight = true,
+	hearing = true,
+	orbitRadius = 12,
 	--presetRandomSelection = {"news_Bell206_hover", 1},
 	hoverOnTargetDuration = {750,1200},
 	eventSoundEffects = {
@@ -425,6 +434,9 @@ presetCore.registerPreset("news_Bell206", {
 
 -- KY State Police mostly, other cops fleeing their states thrown in for variety later in the apocalypse
 presetCore.registerPreset("police", {
+	searchlight = true,
+	hearing = true,
+	orbitRadius = 12,
 	presetRandomSelection = {"police_Bell206_emergency",3, "police_Bell206_hovering",2, "police_Bell206_firing",2, "police_Bell206_fleeing",2,"police_Bell206_fleeing",2},
 	crew = {
 		{ outfit="EHEPolicePilot" },
@@ -487,6 +499,9 @@ presetCore.registerPreset("police_Bell206_fleeing", {
 
 -- Early apocalypse survivors after civilization collapses
 presetCore.registerPreset("survivors", {
+	searchlight = true,
+	hearing = true,
+	orbitRadius = 12,
 	presetRandomSelection = {
 		"survivors_Bell206_N720HP",1,
 		"survivors_UH1H_N750HP",1,
@@ -629,6 +644,9 @@ presetCore.registerPreset("survivors_soldiers_UH1H", {
 -- Taking off from nearby small airfields to ditch traffic
 presetCore.registerPreset("survivors_Cessna172", {
 	inherit = {"survivors"},
+	searchlight = false,
+	hearing = false,
+	orbitRadius = false,
 	crashType = false,
 	scrapVehicles = false,
 	crew = {
@@ -671,6 +689,9 @@ presetCore.registerPreset("resupply", {
 
 -- Former soldiers turned profiteers. Logically should only be using a single helicopter.
 presetCore.registerPreset("deserters", {
+	searchlight = true,
+	hearing = true,
+	orbitRadius = 12,
 	presetRandomSelection = {
 		"deserters_UH1H_friendly",3,
 		"deserters_UH1H_raidingparty",4,

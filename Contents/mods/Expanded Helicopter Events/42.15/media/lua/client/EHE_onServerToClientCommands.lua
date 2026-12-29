@@ -1,4 +1,6 @@
 require("EHE_shadowSystem.lua")
+require("EHE_lightSystem.lua")
+require("EHE_smokeSystem.lua")
 local eventMarkerHandler = require("EHE_eventMarkerHandler.lua")
 local util = require("EHE_util.lua")
 
@@ -59,6 +61,8 @@ function eventShadowHandler.updateForPlayer(player)
 	end
 end
 Events.OnPreUIDraw.Add(eventShadowHandler.updateForPlayer)
+Events.OnPreUIDraw.Add(eventSmokeHandler.render)
+Events.OnTick.Add(eventLightHandler.update)
 
 
 local clientSideEventSoundHandler = {}
@@ -298,7 +302,17 @@ local function onServerCommand(_module, _command, _data)
 
 
 	elseif _module == "eventShadowHandler" and _command == "setShadowPos" then
-		eventShadowHandler:setShadowPos(_data.eventID, _data.texture, _data.x, _data.y, _data.z)
+		eventShadowHandler:setShadowPos(_data.ID, _data.texture, _data.x, _data.y, _data.z)
+
+	elseif _module == "eventLightHandler" then
+		if _command == "setSearchlight" then
+			eventLightHandler:setSearchlight(_data.ID, _data.x, _data.y)
+		elseif _command == "flash" then
+			eventLightHandler:flash(_data.x, _data.y, _data.radius)
+		end
+
+	elseif _module == "eventSmokeHandler" and _command == "sync" then
+		eventSmokeHandler.setSources(_data.sources)
 	end
 
 end

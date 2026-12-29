@@ -10,6 +10,7 @@ local presetCore = require("EHE_presetCore.lua")
 local eventMarkerHandler = require("EHE_eventMarkerHandler.lua")
 local eHelicopter = require("EHE_heliVariables.lua")
 local weaponStats = require("EHE_weaponStats.lua")
+local targeting = require("EHE_targeting.lua")
 
 eHelicopter.ALL_HELICOPTERS = {}
 
@@ -664,6 +665,7 @@ function eHelicopter:findTarget(range, DEBUGID)
 
 				local zombieIntensity = zone and zone:getZombieDensity()
 				if zombieIntensity then iterations = iterations * (zombieIntensity/100) end
+				iterations = iterations * eHelicopter.visitWeight(potentialTarget)
 
 				if instanceof(potentialTarget, "IsoPlayer") then
 					local pCar = potentialTarget:getVehicle()
@@ -909,6 +911,7 @@ function eHelicopter:launch(targetedObject,blockCrashing)
 
 	--maintain trueTarget
 	self.trueTarget = targetedObject
+	targeting.registerVisit(targetedObject)
 	--setTargetPos is a vector format of self.target
 	self:setTargetPos()
 
