@@ -99,7 +99,7 @@ end
 EHE_DebugTestWindow.demoScenes = {
 	{name="Spiffo's, Louisville", x=12311, y=1942, z=2, presetID="news_Bell206", hour=21, spawnZombies=true},
 	{name="Suburb, Louisville", x=12337, y=3115, z=0, presetID="police_Bell206_fleeing", hour=15, crashIntoBuilding=true},
-	{name="West Point", x=11982, y=6949, z=2, presetID="military_UH1H_patrol_quarantine", hour=10},
+	{name="West Point", x=11982, y=6949, z=4, presetID="military_UH1H_patrol_quarantine", hour=10},
 	{name="School", x=11362, y=6797, z=2, presetID="military_CH47_evac", hour=8, spawnZombies=true},
 	{name="Camp", x=10214, y=6801, z=0, presetID="survivors_soldiers_UH1H", hour=19, crashIntoBuilding=true},
 	{name="Factory", x=10603, y=9408, z=2, presetID="jet_bombing_napalm", hour=13, spawnZombies=true},
@@ -183,7 +183,7 @@ function EHE_DebugTestWindow:ToggleDemo()
 		EHE_DebugTestWindow.demoStop()
 	else
 		EHE_DebugTestWindow.demo = {scene=1, stage="teleport", time=0}
-		eventShadowHandler.hideDebug = EHE_DemoTourWindow.hideDebugShadow
+		eventShadowHandler.hideDebug = true
 		Events.OnTick.Add(EHE_DebugTestWindow.demoLoop)
 	end
 end
@@ -191,7 +191,36 @@ end
 
 EHE_DemoTourWindow = ISPanel:derive("EHE_DemoTourWindow")
 EHE_DemoTourWindow.rowHeight = 24
-EHE_DemoTourWindow.hideDebugShadow = true
+EHE_DemoTourWindow.saveFile = "EHE_demoTour.txt"
+
+
+function EHE_DemoTourWindow.loadScenes()
+	local reader = getModStorage():reader(EHE_DemoTourWindow.saveFile)
+	if not reader then return end
+	local scenes = {}
+	while true do
+		local line = reader:readLine()
+		if not line then break end
+		local fields = luautils.split(line, "|")
+		local x, y = tonumber(fields[2]), tonumber(fields[3])
+		if x and y and fields[5] then
+			table.insert(scenes, {name=fields[1], x=x, y=y, z=tonumber(fields[4]) or 0, presetID=fields[5], hour=tonumber(fields[6]) or false, crashIntoBuilding=(fields[7] == "true"), spawnZombies=(fields[8] == "true")})
+		end
+	end
+	reader:close()
+	if #scenes > 0 then EHE_DebugTestWindow.demoScenes = scenes end
+end
+
+
+function EHE_DemoTourWindow.saveScenes()
+	local writer = getModStorage():writer(EHE_DemoTourWindow.saveFile)
+	for _,scene in ipairs(EHE_DebugTestWindow.demoScenes) do
+		local name = string.gsub(scene.name or "", "|", "")
+		if name == "" then name = "Scene" end
+		writer:write(name.."|"..scene.x.."|"..scene.y.."|"..(scene.z or 0).."|"..scene.presetID.."|"..(scene.hour or "-").."|"..tostring(scene.crashIntoBuilding == true).."|"..tostring(scene.spawnZombies == true).."\r\n")
+	end
+	writer:close()
+end
 
 
 function EHE_DemoTourWindow.OnOpenPanel()
@@ -199,9 +228,10 @@ function EHE_DemoTourWindow.OnOpenPanel()
 		EHE_DemoTourWindow.instance:setVisible(not EHE_DemoTourWindow.instance:getIsVisible())
 		return
 	end
-	local x = getCore():getScreenWidth()/2 - 395
+	EHE_DemoTourWindow.loadScenes()
+	local x = getCore():getScreenWidth()/2 - 410
 	local y = getCore():getScreenHeight()/2 - 160
-	EHE_DemoTourWindow.instance = EHE_DemoTourWindow:new(x, y, 790, 0)
+	EHE_DemoTourWindow.instance = EHE_DemoTourWindow:new(x, y, 820, 0)
 	EHE_DemoTourWindow.instance:initialise()
 	EHE_DemoTourWindow.instance:addToUIManager()
 	EHE_DemoTourWindow.instance:setVisible(true)
@@ -223,9 +253,37 @@ function EHE_DemoTourWindow:onTickChange(index, selected, scene, key)
 end
 
 
-function EHE_DemoTourWindow:onHideDebugShadowChange(index, selected)
-	EHE_DemoTourWindow.hideDebugShadow = selected
-	if EHE_DebugTestWindow.demo then eventShadowHandler.hideDebug = selected end
+function EHE_DemoTourWindow:rebuild()
+	self:applyEntries()
+	self:clearChildren()
+	self:createChildren()
+end
+
+
+function EHE_DemoTourWindow:onAddRow()
+	local player = getPlayer()
+	local x, y, z = 0, 0, 0
+	if player then x, y, z = math.floor(player:getX()), math.floor(player:getY()), math.floor(player:getZ()) end
+	table.insert(EHE_DebugTestWindow.demoScenes, {name="Scene "..(#EHE_DebugTestWindow.demoScenes+1), x=x, y=y, z=z, presetID=EHE_DebugTestWindow.demoScenes[1] and EHE_DebugTestWindow.demoScenes[1].presetID or "news_Bell206", hour=false})
+	self:rebuild()
+end
+
+
+function EHE_DemoTourWindow:onRemoveRow(button)
+	self:applyEntries()
+	for i,scene in ipairs(EHE_DebugTestWindow.demoScenes) do
+		if scene == button.scene then
+			table.remove(EHE_DebugTestWindow.demoScenes, i)
+			break
+		end
+	end
+	self:rebuild()
+end
+
+
+function EHE_DemoTourWindow:onSave()
+	self:applyEntries()
+	EHE_DemoTourWindow.saveScenes()
 end
 
 
@@ -308,6 +366,11 @@ function EHE_DemoTourWindow:createChildren()
 		zombieTick:addOption("")
 		zombieTick:setSelected(1, scene.spawnZombies == true)
 
+		local removeButton = ISButton:new(780, y, 24, rowHeight-2, "X", self, EHE_DemoTourWindow.onRemoveRow)
+		removeButton:initialise()
+		removeButton.scene = scene
+		self:addChild(removeButton)
+
 		y = y+rowHeight
 	end
 
@@ -316,11 +379,13 @@ function EHE_DemoTourWindow:createChildren()
 	self.startButton:initialise()
 	self:addChild(self.startButton)
 
-	local hideTick = ISTickBox:new(140, y+3, 20, 18, "", self, EHE_DemoTourWindow.onHideDebugShadowChange)
-	hideTick:initialise()
-	self:addChild(hideTick)
-	hideTick:addOption("Hide debug shadow box during tour")
-	hideTick:setSelected(1, EHE_DemoTourWindow.hideDebugShadow)
+	local addButton = ISButton:new(140, y, 120, rowHeight, "Add Row", self, EHE_DemoTourWindow.onAddRow)
+	addButton:initialise()
+	self:addChild(addButton)
+
+	local saveButton = ISButton:new(270, y, 120, rowHeight, "Save", self, EHE_DemoTourWindow.onSave)
+	saveButton:initialise()
+	self:addChild(saveButton)
 
 	local closeButton = ISButton:new(self.width-130, y, 120, rowHeight, "Close", self, function(window) window:setVisible(false) end)
 	closeButton:initialise()
