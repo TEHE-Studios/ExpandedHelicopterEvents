@@ -30,6 +30,7 @@ link4 = Cytt's BuyMeACoffee = https://buymeacoffee.com/cytt,
 - Helicopters in flight carry on after saving and reloading.
 - Multiplayer: helicopters take turns visiting players, and switch targets when theirs leaves or dies.
 - Bandits: zombie-hunting helicopters spare friendly NPCs.
+- The first week is hectic - jets, drones and patrols fill the skies before tapering off.
 
 Super Weird Edition:
 - New HD textures for the IRS, Spiffo, and Santa helicopters.

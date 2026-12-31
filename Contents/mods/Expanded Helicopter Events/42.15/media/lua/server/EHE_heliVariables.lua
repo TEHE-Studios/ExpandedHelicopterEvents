@@ -3,6 +3,7 @@ local vars = {}
 vars.forScheduling = false
 -- eventSpawnWeight and schedulingFactor accept {base, dropOff, minimum} for window-based tapering
 -- e.g. schedulingFactor = {50, 0.9, 1.5}  means: start at 50, drop 90% to floor 1.5 by cutOffDay
+-- an optional 4th value tapers over that many days instead, e.g. {50, 0.9, 1.5, 7}
 vars.schedulingFactor = 1
 vars.eventSpawnWeight = 10
 vars.eventStartDayFactor = 0

@@ -293,6 +293,15 @@ function eHeliScheduler.FreqDictionary(freqID)
 end
 
 
+function eHeliScheduler.isTapering(presetSettings, daysIntoApoc)
+	local startDay = eHelicopter.fetchStartDayAndCutOffDay(presetSettings)
+	for _,raw in pairs({presetSettings.schedulingFactor, presetSettings.eventSpawnWeight}) do
+		if type(raw)=="table" and raw[4] and (daysIntoApoc-startDay < raw[4]) then return true end
+	end
+	return false
+end
+
+
 function eHeliScheduler.ScheduleNew(currentDay, currentHour, freqOverride, noPrint)
 	local gameTime = getGameTime()
 	local globalModData = modData.get()
@@ -344,7 +353,7 @@ function eHeliScheduler.ScheduleNew(currentDay, currentHour, freqOverride, noPri
 	for _, presetID in pairs(eHeliScheduler.eventsForScheduling) do
 
 		local presetSettings = presetCore.PRESETS[presetID]
-		if (not eventIDsScheduled[presetID]) and presetSettings and eHelicopter then
+		if presetSettings and eHelicopter and ((not eventIDsScheduled[presetID]) or eHeliScheduler.isTapering(presetSettings, daysIntoApoc)) then
 
 			local sfRaw = presetSettings.schedulingFactor or eHelicopter.schedulingFactor
 			local schedulingFactor = type(sfRaw)=="table" and (sfRaw[1] or 1) or (sfRaw or 1)
@@ -399,16 +408,18 @@ function eHeliScheduler.ScheduleNew(currentDay, currentHour, freqOverride, noPri
 				local sfMin = type(sfRaw)=="table" and (sfRaw[3] or 1) or 1
 
 				local progress = (cutOffDay > startDay) and math.max(0, math.min(1, (daysIntoApoc-startDay)/(cutOffDay-startDay))) or 0
+				local sfProgress = type(sfRaw)=="table" and sfRaw[4] and math.max(0, math.min(1, (daysIntoApoc-startDay)/sfRaw[4])) or progress
+				local wProgress = type(wRaw)=="table" and wRaw[4] and math.max(0, math.min(1, (daysIntoApoc-startDay)/wRaw[4])) or progress
 
 				if sfDropOff then
-					schedulingFactor = math.max(schedulingFactor - schedulingFactor*sfDropOff*progress, sfMin)
+					schedulingFactor = math.max(schedulingFactor - schedulingFactor*sfDropOff*sfProgress, sfMin)
 				end
 
 				local probabilityNumerator = math.floor((freq*schedulingFactor) + 0.5)
 
 				local weight = baseWeight
 				if wDropOff then
-					weight = math.max(baseWeight - baseWeight*wDropOff*progress, wMin)
+					weight = math.max(baseWeight - baseWeight*wDropOff*wProgress, wMin)
 				end
 				weight = math.floor(weight * freq + 0.5)
 
@@ -447,7 +458,7 @@ function eHeliScheduler.ScheduleNew(currentDay, currentHour, freqOverride, noPri
 		local latestStartDay
 
 		for i=1, iterations do
-			local dayOffsets = {0,0,0,1,1,2,2}
+			local dayOffsets = eHeliScheduler.isTapering(selectedPreset, daysIntoApoc) and {0} or {0,0,0,1,1,2,2}
 			local dayOffset = dayOffsets[ZombRand(#dayOffsets)+1]
 
 			local nextStartDay = math.min(currentDay+dayOffset, cutOffDay)
