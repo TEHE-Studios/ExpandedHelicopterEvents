@@ -617,10 +617,12 @@ function eHelicopter:findTarget(range, DEBUGID)
 		end
 	end
 	
+	local flareSquares = {}
 	for _,flare in pairs(flareSystem.activeObjects) do
 		if flare then
 			local flareSquare = flareSystem.getFlareOuterMostSquare(flare)
 			if flareSquare then
+				flareSquares[flareSquare] = true
 				table.insert(targetPool, flareSquare)
 			end
 		end
@@ -675,8 +677,8 @@ function eHelicopter:findTarget(range, DEBUGID)
 					if (targetSquare:getTree()) then iterations = math.floor(iterations*0.66) end
 				end
 
-				if flareSystem.activeObjects[potentialTarget] then
-					if pSquare:isOutside() then
+				if flareSquares[potentialTarget] then
+					if potentialTarget:isOutside() then
 						iterations = iterations*5
 					else
 						iterations = 0
