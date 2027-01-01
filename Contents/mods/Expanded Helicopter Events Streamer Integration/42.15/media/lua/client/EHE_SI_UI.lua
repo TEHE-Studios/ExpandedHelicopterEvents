@@ -63,13 +63,13 @@ function schedulerButton:render()
 
                 if getDebug() then
                     local GT = getGameTime()
-                    local currentDay, currentHour = util.getWorldAgeDays(), GT:getHour()
+                    local currentDay, currentHour = math.floor(util.getWorldAgeDays()), GT:getHour()
                     newTooltip = "currentDay: "..currentDay.." currentHour:"..currentHour.."\n"
                 end
 
                 for k,e in pairs(globalModData.EventsOnSchedule) do
                     if (not e.triggered) and ((e.preset and e.streamerTarget and e.streamerTarget==pUsername and e.startDay and e.startTime) or getDebug()) then
-                        newTooltip = (newTooltip or "").." - "..(e.preset).."  Day:"..e.startDay.." Time:"..e.startTime
+                        newTooltip = (newTooltip or "").." - "..(e.preset).."  Day:"..math.floor(e.startDay).." Time:"..e.startTime
                         if getDebug() then newTooltip = newTooltip.." t:"..tostring(e.triggered)..(e.streamerTarget and " @"..tostring(e.streamerTarget) or "") end
                         newTooltip = newTooltip.."\n"
                     end
