@@ -1,0 +1,4 @@
+{
+    "Sandbox_ExpandedHeli_StreamerIntegrationOnly": "Streamer Integration: Disable Events Outside of Integration",
+    "Sandbox_ExpandedHeli_StreamerIntegrationOnly_tooltip": "Only events triggered through Streamer Integration will happen.<br>Can also be changed in-game from the Streamer Integration mod options."
+}

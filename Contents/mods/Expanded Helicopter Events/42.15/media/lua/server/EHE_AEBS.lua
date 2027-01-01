@@ -34,9 +34,9 @@ function WeatherChannel.FillBroadcast(_gametime, _bc)
 						local radioChatter = preset.radioChatter or eHelicopter.radioChatter
 						local lineColor = preset.markerColor or { r=1.0, g=1.0, b=1.0 }
 						local callSigns = preset.callsigns
-						local callsign = callSigns and callSigns[ZombRand(#callSigns)+1] or "flight"
+						local callsign = event.streamerViewer or (callSigns and callSigns[ZombRand(#callSigns)+1]) or "flight"
 
-						linesGoingOut[presetID] = {
+						linesGoingOut[presetID..(event.streamerViewer or "")] = {
 							line = string.format(getText(radioChatter), callsign),
 							color = lineColor,
 						}

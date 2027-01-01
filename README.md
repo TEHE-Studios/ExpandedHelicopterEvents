@@ -1,6 +1,7 @@
 ### _Got an Issue/Suggestion?_ Click [Here](https://github.com/sharkster91/ExpandedHelicopterEvents/issues)
 - For more details to adding new voice packs see [Announcers](https://github.com/sharkster91/ExpandedHelicopterEvents/blob/main/Contents/mods/Expanded%20Helicopter%20Events/media/lua/shared/ExpandedHelicopter03a_Announcers.lua)
 - For adding more helicopter events see the  [Presets Guide](https://github.com/sharkster91/ExpandedHelicopterEvents/blob/main/Contents/mods/Expanded%20Helicopter%20Events/media/lua/shared/ExpandedHelicopter_PRESETGUIDE.lua)
+- For setting up Streamer.bot, Touch Portal, or a stream deck see the [Streamer Integration Guide](https://github.com/TEHE-Studios/ExpandedHelicopterEvents/blob/main/docs/STREAMER_INTEGRATION.md)
 #
 [![](https://raw.githubusercontent.com/TEHE-Studios/ExpandedHelicopterEvents/main/images/FEATURES.png)](https://github.com/TEHE-Studios/ExpandedHelicopterEvents/blob/main/docs/FEATURES.md)
 [![](https://raw.githubusercontent.com/TEHE-Studios/ExpandedHelicopterEvents/main/images/FAQ.png)](https://github.com/TEHE-Studios/ExpandedHelicopterEvents/blob/main/docs/FAQ.md)

@@ -4,10 +4,23 @@ local config = {}
 
 
 function config.checkValue(ID)
-	local options = PZAPI.ModOptions:getOptions("EHE Streamer Integration")
+	local options = PZAPI and PZAPI.ModOptions and PZAPI.ModOptions:getOptions("EHE Streamer Integration")
 	local option = options and options:getOption(ID)
 	local value = option and option:getValue()
 	return value
+end
+
+
+function config.integrationOnly()
+	return SandboxVars.ExpandedHeli.StreamerIntegrationOnly == true
+end
+
+
+function config.setIntegrationOnly(option, value)
+	local sandboxOptions = getSandboxOptions()
+	sandboxOptions:set("ExpandedHeli.StreamerIntegrationOnly", value)
+	sandboxOptions:toLua()
+	if isClient() then sandboxOptions:sendToServer() end
 end
 
 
@@ -36,6 +49,28 @@ function config.generateOptions()
 end
 
 
+function config.showGuide()
+	local width, height = 600, 500
+	local modal = ISModalRichText:new((getCore():getScreenWidth()-width)/2, (getCore():getScreenHeight()-height)/2, width, height, getText("UI_EHE_SI_GuideText"), false)
+	modal:initialise()
+	modal:addToUIManager()
+	modal:setAlwaysOnTop(true)
+end
+
+
+function config.syncIntegrationOnly()
+	local option = config.integrationOnlyOption
+	if not option then return end
+	option:setValue(config.integrationOnly())
+	option:setEnabled((not isClient()) or isAdmin() or isCoopHost())
+end
+
+
+function config.disableIntegrationOnly()
+	if config.integrationOnlyOption then config.integrationOnlyOption:setEnabled(false) end
+end
+
+
 function config.apply()
 
 	---@type
@@ -44,9 +79,19 @@ function config.apply()
 	options:addTitle(getText("UI_Config_EHE_SI_IntegrationToolTip1"))
 	options:addTitle(getText("UI_Config_EHE_SI_IntegrationToolTip2"))
 
-	options:addTickBox("EHE_SI_IntegrationOnly", getText("UI_Config_EHE_SI_IntegrationOnly"), true)
+	options:addButton("EHE_SI_Guide", getText("UI_Config_EHE_SI_Guide"), getText("UI_Config_EHE_SI_GuideTooltip"), config.showGuide)
 
-	options:addTickBox("EHE_SI_KeyPresserTargeted", getText("UI_Config_EHE_SI_KeyPresserTargeted"), true)
+	config.integrationOnlyOption = options:addTickBox("EHE_SI_IntegrationOnly", getText("UI_Config_EHE_SI_IntegrationOnly"), false, getText("UI_Config_EHE_SI_IntegrationOnlyTooltip"))
+	config.integrationOnlyOption.onChangeApply = config.setIntegrationOnly
+	config.integrationOnlyOption:setEnabled(false)
+
+	options:addTickBox("EHE_SI_KeysEnabled", getText("UI_Config_EHE_SI_KeysEnabled"), true, getText("UI_Config_EHE_SI_KeysEnabledTooltip"))
+
+	options:addTickBox("EHE_SI_FileBridge", getText("UI_Config_EHE_SI_FileBridge"), false, getText("UI_Config_EHE_SI_FileBridgeTooltip"))
+
+	options:addTickBox("EHE_SI_HaloNote", getText("UI_Config_EHE_SI_HaloNote"), true, getText("UI_Config_EHE_SI_HaloNoteTooltip"))
+
+	options:addTickBox("EHE_SI_KeyPresserTargeted", getText("UI_Config_EHE_SI_KeyPresserTargeted"), true, getText("UI_Config_EHE_SI_KeyPresserTargetedTooltip"))
 
 	options:addTextEntry("EHE_SI_HoursBeforeEvents",
 			getText("UI_Config_EHE_SI_HoursBeforeEvents"), "0",
@@ -57,7 +102,7 @@ function config.apply()
 			getText("UI_Config_EHE_SI_HoursBetweenEventsTooltip"))
 
 	for i=1, 9 do
-		local combo = options:addComboBox("EHE_SI_Numbpad"..i, "Numbpad"..i, "integration for "..i)
+		local combo = options:addComboBox("EHE_SI_Numpad"..i, "Numpad"..i, getText("UI_Config_EHE_SI_NumpadTooltip", tostring(i)))
 		config.generateOptions()
 		for _,preset in pairs(config.comboOptions) do
 			combo:addItem(preset)

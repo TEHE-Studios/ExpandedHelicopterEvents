@@ -5,12 +5,12 @@ local modData = require("EHE_globalModData.lua")
 local config = require("EHE_SI_config.lua")
 
 local eHeliScheduler = require("EHE_eventScheduler.lua")
+local bridge = require("EHE_SI_bridge.lua")
 
 local EHE_SI_eHeliEvent_ScheduleNew = eHeliScheduler.ScheduleNew
 function eHeliScheduler.ScheduleNew(...)
 
-	--print("EHE_SI_IntegrationOnly: ", config.checkValue("EHE_SI_IntegrationOnly"))
-	if config.checkValue("EHE_SI_IntegrationOnly") == false then
+	if not config.integrationOnly() then
 		EHE_SI_eHeliEvent_ScheduleNew(...)
 	end
 end
@@ -38,6 +38,7 @@ function eHeliScheduler.engage(ID)
 	--check if the event will occur
 	local willFly,_ = util.weatherImpact()
 	local foundTarget
+	local requester
 
 	if eHeliEvent.streamerTarget then
 		willFly = true
@@ -47,13 +48,16 @@ function eHeliScheduler.engage(ID)
 			if player:getUsername() == eHeliEvent.streamerTarget then
 				foundTarget = player
 			end
+			if player:getUsername() == eHeliEvent.streamerRequester then
+				requester = player
+			end
 		end
 		if not foundTarget then
 			eHeliEvent.triggered = true
 			willFly = false
 		end
 	else
-		if config.checkValue("EHE_SI_IntegrationOnly") == true then eHeliEvent.triggered = true return end
+		if config.integrationOnly() then eHeliEvent.triggered = true return end
 
 		foundTarget = eHelicopter:findTarget(nil, "eHeliEvent_engage")
 		if SandboxVars.ExpandedHeli["Frequency_"..eHeliEvent.preset]==1 then
@@ -68,7 +72,12 @@ function eHeliScheduler.engage(ID)
 		if heli then
 			eHeliEvent.triggered = true
 			heli:launch(foundTarget, (not not eHeliEvent.streamerTarget) )
-			if eHeliEvent.streamerTarget then integration_MoveHeliCloser(heli, foundTarget) end
+			if eHeliEvent.streamerTarget then
+				integration_MoveHeliCloser(heli, foundTarget)
+				local launched = {status="LAUNCHED", presetID=eHeliEvent.preset, viewer=eHeliEvent.streamerViewer}
+				bridge.send(foundTarget, "launched", launched)
+				if requester and requester ~= foundTarget then bridge.send(requester, "status", launched) end
+			end
 		end
 	end
 
@@ -76,13 +85,15 @@ function eHeliScheduler.engage(ID)
 end
 
 
-function eHeliScheduler.new(startDay, startTime, preset, SI_Target)
+function eHeliScheduler.new(startDay, startTime, preset, SI_Target, SI_Viewer, SI_Requester)
 	if (not startDay) or (not startTime) then return end
 
 	local newEvent = {["startDay"] = startDay, ["startTime"] = startTime, ["preset"] = preset, ["triggered"] = false}
 
 	if SI_Target then
 		newEvent["streamerTarget"] = SI_Target
+		newEvent["streamerViewer"] = SI_Viewer
+		newEvent["streamerRequester"] = SI_Requester
 		print(" ---- EHE-SI: Scheduled: "..tostring(preset).." d:"..tostring(startDay).." t: "..tostring(startTime).." tT:"..tostring(SI_Target))
 	end
 

@@ -1,11 +1,24 @@
 {
     "UI_Config_EHE_SI": "EHE Streamer Integration",
-    "UI_Config_EHE_SI_IntegrationToolTip1": "Stream deck or a similar program is required for seamless integration.",
+    "UI_Config_EHE_SI_IntegrationToolTip1": "Streamer.bot, Touch Portal, a stream deck, or similar can trigger events.",
     "UI_Config_EHE_SI_IntegrationToolTip2": "Alternatively, you can use the numpad keys manually.",
     "UI_Config_EHE_SI_IntegrationOnly": "Disable events outside of integration.",
     "UI_Config_EHE_SI_KeyPresserTargeted": "Target key-presser only.",
     "UI_Config_EHE_SI_HoursBeforeEvents": "Hours Before Events",
     "UI_Config_EHE_SI_HoursBeforeEventsTooltip": "How many in-game hours before events are allowed to occur.<br>Events are still scheduled for later.",
     "UI_Config_EHE_SI_HoursBetweenEvents": "Hours Between Events",
-    "UI_Config_EHE_SI_HoursBetweenEventsTooltip": "How many in-game hours must pass in between events."
+    "UI_Config_EHE_SI_HoursBetweenEventsTooltip": "How many in-game hours must pass in between events.",
+    "UI_Config_EHE_SI_KeysEnabled": "Numpad keys trigger events.",
+    "UI_Config_EHE_SI_FileBridge": "Streamer.bot file bridge.",
+    "UI_Config_EHE_SI_FileBridgeTooltip": "Reads requests from Zomboid/mod_storage/expandedhelicopterevents_streamerintegration/EHE_SI_input.txt<br>One per line: event|viewer (event can be a preset ID, RANDOM, or Numpad1-9).<br>Results are written to EHE_SI_status.txt in the same folder.",
+    "UI_Config_EHE_SI_HaloNote": "Show who sent the event.",
+    "UI_EHE_SI_ViewerSent": "%1 called in a helicopter!",
+    "UI_Config_EHE_SI_Guide": "Streamer Guide",
+    "UI_Config_EHE_SI_GuideTooltip": "How to connect Streamer.bot, Touch Portal, a stream deck, or the numpad keys.",
+    "UI_EHE_SI_GuideText": " <H1> Streamer Integration Guide <LINE> <TEXT>  <H2> Numpad keys <LINE> <TEXT> Assign an event to each Numpad slot, then press the key in-game. Stream decks and Touch Portal can send these key presses too. The game window needs to be focused. <LINE> <LINE>  <H2> Streamer.bot <LINE> <TEXT> Toggle on \"Streamer.bot file bridge\" and load into a game once, this creates the folder: <LINE> Zomboid/mod_storage/expandedhelicopterevents_streamerintegration/ <LINE> <LINE> In Streamer.bot add a Write To File sub-action to whatever trigger you want (channel points, bits, chat commands, etc). Point it at EHE_SI_input.txt, toggle on Append to file, and write: event|viewer <LINE> For example: jets|%user% <LINE> <LINE> The event can be a preset ID, RANDOM, or Numpad1-9 to use a slot you've already assigned. The viewer is optional. The game does not need to be focused for this. <LINE> <LINE>  <H2> Replies in chat <LINE> <TEXT> The result of each request is written to EHE_SI_status.txt in the same folder. Add a File/Folder Watcher on it in Streamer.bot and use its Changed trigger to send the line to chat. <LINE> <LINE>  <H2> Viewer names <LINE> <TEXT> The viewer's name is used as the helicopter's callsign over the AEBS radio. With \"Show who sent the event\" toggled on a note will pop up over your character when the event arrives. <LINE> <LINE>  <H2> Multiplayer <LINE> <TEXT> Only admins, the host, or players in debug mode can trigger events. ",
+    "UI_Config_EHE_SI_IntegrationOnlyTooltip": "Only events you (or chat) trigger will happen.<br>Changes the sandbox option for the current game. Only available in-game, to admins in multiplayer.",
+    "UI_Config_EHE_SI_KeysEnabledTooltip": "Numpad 1-9 trigger the event assigned to that key below.<br>Stream decks and Touch Portal can send these key presses too. The game window needs to be focused.",
+    "UI_Config_EHE_SI_HaloNoteTooltip": "Shows the viewer's name over your character when an event they sent arrives.",
+    "UI_Config_EHE_SI_KeyPresserTargetedTooltip": "Events target you. Otherwise a random player is picked.",
+    "UI_Config_EHE_SI_NumpadTooltip": "The event triggered by Numpad %1, or by Numpad%1 through the file bridge.<br>RANDOM picks from any event."
 }

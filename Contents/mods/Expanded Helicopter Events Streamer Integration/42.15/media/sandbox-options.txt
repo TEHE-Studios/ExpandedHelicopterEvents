@@ -1,0 +1,7 @@
+VERSION = 1,
+
+option ExpandedHeli.StreamerIntegrationOnly
+{
+	type = boolean, default = false,
+	page = ExpandedHeli, translation = ExpandedHeli_StreamerIntegrationOnly,
+}
