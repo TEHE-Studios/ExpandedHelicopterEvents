@@ -25,13 +25,13 @@ presetCore.registerPreset("military_nonhostile",{
 		["military_UH1H_patrol"] = 0,
 		["military_UH1H_patrol_emergency"] = 0.0161,
 		["military_OH58A_recon_hover"] = 0.0323,
-		["military_UH1H_patrol_quarantine"] = 0.0645,
+		["military_UH1H_patrol_quarantine"] = 0.0484,
 		["military_UH1H_attack_cows"] = 0.0968,
-		["military_UH1H_attack_undead_evac"] = 0.1613,
-		["military_UH1H_attack_undead"] = 0.2258,
-		["military_CH47_evac"] = 0.3226,
-		["military_UH1H_command_evac"] = 0.4194,
-		["military_UH1H_deserters"] = 0.4516,
+		["military_UH1H_attack_undead_evac"] = 0.1290,
+		["military_UH1H_attack_undead"] = 0.1613,
+		["military_CH47_evac"] = 0.1935,
+		["military_UH1H_command_evac"] = 0.2903,
+		["military_UH1H_deserters"] = 0.3871,
 	}
 })
 
@@ -45,11 +45,22 @@ presetCore.registerPreset("military_UH1H_patrol", {
 presetCore.registerPreset("military_UH1H_patrol_emergency", {
 	inherit = {"military_nonhostile"},
 	dropItems = {["EHE.EmergencyFlyer"]=250},
+	callsigns = {"Herald", "Beacon", "Courier", "Signal", "Relay"},
+	announcerVoice = "FlyerChoppers",
+	formationIDs = {"military_UH1H_patrol_emergency", 25, {20,25}, "military_UH1H_patrol_emergency", 10, {20,25}},
+})
+
+presetCore.registerPreset("fema", {
+	inherit = {"military_nonhostile"},
+	forScheduling = true,
 	dropPackages = {"FEMASupplyDrop"},
 	radioChatter = "AEBS_SupplyDrop",
 	callsigns = {"Lifeline", "Guardian", "Samaritan", "Mercy", "Angel"},
-	announcerVoice = "FlyerChoppers",
-	formationIDs = {"military_UH1H_patrol_emergency", 25, {20,25}, "military_UH1H_patrol_emergency", 10, {20,25}},
+	eventSpawnWeight = {10, 0.5, 5},
+	schedulingFactor = 1.5,
+	eventStartDayFactor = 0.022,
+	eventCutOffDayFactor = 0.34,
+	markerColor = {r=0.35, g=0.60, b=1.00},
 })
 
 -- Basically the earlier version of the news helicopter
@@ -188,8 +199,8 @@ presetCore.registerPreset("military_hostile", {
 	radioChatter = "AEBS_Military",
 	callsigns = {"Warlord", "Purge", "Cleanser", "Exterminator", "Reaper", "Executioner"},
 	presetProgression = {
-		["military_UH1H_attack_all"] = 0.2121,
-		["military_kiowa_attack_all"] = 0.3030,
+		["military_UH1H_attack_all"] = 0.1935,
+		["military_kiowa_attack_all"] = 0.2581,
 	}
 })
 
@@ -708,7 +719,7 @@ presetCore.registerPreset("deserters", {
 	},
 	forScheduling = true,
 	markerColor = {r=1.00, g=0.48, b=0.27},
-	eventStartDayFactor = 0.80,
+	eventStartDayFactor = 0.55,
 	eventCutOffDayFactor = 1.00,
 	radioChatter = "AEBS_Deserters",
 	callsigns = {"Blackbeard", "Cutlass", "Marauder", "Rogue", "Raider", "Vulture", "Jackal", "Joker", "Abuser"},

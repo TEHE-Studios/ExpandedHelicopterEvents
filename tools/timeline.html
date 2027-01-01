@@ -267,16 +267,18 @@ const EHE_DATA = {
           "description": "The military will warn the public, drop flyers, perform some evacuations, engage zombies, and later falter and disintegrate",
           "startFactor": 0.0,
           "cutoffFactor": 0.34,
-          "spawnWeight": 10,
-          "schedulingFactor": 2.0,
+          "spawnWeight": 80,
+          "schedulingFactor": 6.0,
           "ignoreContinueScheduling": false,
           "isOneTime": false,
           "freqSandboxKey": "military_nonhostile",
           "color": "#5eff44",
-          "weightDropOff": 0.85,
+          "weightDropOff": 1.0,
           "weightMinimum": 5.0,
-          "sfDropOff": 0.7,
-          "sfMinimum": 1.5,
+          "sfDropOff": 1.0,
+          "sfMinimum": 2.0,
+          "weightSpan": 9.0,
+          "sfSpan": 3.0,
           "source": "EHE_presets.lua",
           "notes": [],
           "bugNotes": [],
@@ -305,7 +307,7 @@ const EHE_DATA = {
             },
             {
               "id": "military_UH1H_patrol_quarantine",
-              "factor": 0.0645,
+              "factor": 0.0484,
               "color": "#5eff44",
               "label": "Military Uh1H Patrol Quarantine",
               "note": "Later stage announcement and flyer helicopter"
@@ -319,35 +321,35 @@ const EHE_DATA = {
             },
             {
               "id": "military_UH1H_attack_undead_evac",
-              "factor": 0.1613,
+              "factor": 0.129,
               "color": "#5eff44",
               "label": "Military Uh1H Attack Undead Evac",
               "note": "Making passes to strafe and throwing out flyers"
             },
             {
               "id": "military_UH1H_attack_undead",
-              "factor": 0.2258,
+              "factor": 0.1613,
               "color": "#5eff44",
               "label": "Military Uh1H Attack Undead",
               "note": "Making passes to strafe zombies"
             },
             {
               "id": "military_CH47_evac",
-              "factor": 0.3226,
+              "factor": 0.1935,
               "color": "#5eff44",
               "label": "Military Ch47 Evac",
               "note": "Last evacuations passing through (waiting for assets)"
             },
             {
               "id": "military_UH1H_command_evac",
-              "factor": 0.4194,
+              "factor": 0.2903,
               "color": "#5eff44",
               "label": "Military Uh1H Command Evac",
               "note": "Commanders are leaving, could fall out of the sky leaving something."
             },
             {
               "id": "military_UH1H_deserters",
-              "factor": 0.4516,
+              "factor": 0.3871,
               "color": "#5eff44",
               "label": "Military Uh1H Deserters",
               "note": "Soldiers are now deserting, not specifically interested in the player. Setting up the late apocalypse faction and events."
@@ -365,16 +367,18 @@ const EHE_DATA = {
           "description": "Keep tabs on people without helicopters, each successive spotting of the player will add heat to the system",
           "startFactor": 0.0,
           "cutoffFactor": 0.34,
-          "spawnWeight": 10,
-          "schedulingFactor": 3.0,
+          "spawnWeight": 80,
+          "schedulingFactor": 6.0,
           "ignoreContinueScheduling": false,
           "isOneTime": false,
           "freqSandboxKey": "drones",
           "color": "#5eff44",
-          "weightDropOff": 0.85,
+          "weightDropOff": 1.0,
           "weightMinimum": 5.0,
-          "sfDropOff": 0.7,
-          "sfMinimum": 1.0,
+          "sfDropOff": 1.0,
+          "sfMinimum": 1.5,
+          "weightSpan": 9.0,
+          "sfSpan": 3.0,
           "source": "EHE_presets.lua",
           "notes": [],
           "bugNotes": [],
@@ -407,16 +411,18 @@ const EHE_DATA = {
           "description": "Jets get progressively more aggressive as the military falters",
           "startFactor": 0.0,
           "cutoffFactor": 0.34,
-          "spawnWeight": 20,
-          "schedulingFactor": 1.5,
+          "spawnWeight": 80,
+          "schedulingFactor": 6.0,
           "ignoreContinueScheduling": false,
           "isOneTime": false,
           "freqSandboxKey": "jets",
           "color": "#5eff44",
-          "weightDropOff": null,
-          "weightMinimum": 1,
-          "sfDropOff": null,
-          "sfMinimum": 1,
+          "weightDropOff": 1.0,
+          "weightMinimum": 20.0,
+          "sfDropOff": 1.0,
+          "sfMinimum": 1.5,
+          "weightSpan": 9.0,
+          "sfSpan": 3.0,
           "source": "EHE_presets.lua",
           "notes": [],
           "bugNotes": [],
@@ -430,27 +436,56 @@ const EHE_DATA = {
               "note": "Passing jet, mostly stirs up activity"
             },
             {
+              "id": "jet_pass_louder",
+              "factor": 0.071,
+              "color": "#5eff44",
+              "label": "Jet Pass Louder",
+              "note": "Passing jet, but louder to kick up activity along with the bombing"
+            },
+            {
               "id": "jet_bombing_cluster",
-              "factor": 0.0072,
+              "factor": 0.2,
               "color": "#5eff44",
               "label": "Jet Bombing Cluster",
               "note": "The player has been warned to flee, up to them now"
             },
             {
               "id": "jet_bombing_napalm",
-              "factor": 0.0073,
+              "factor": 0.4,
               "color": "#5eff44",
               "label": "Jet Bombing Napalm",
               "note": ""
-            },
-            {
-              "id": "jet_pass_louder",
-              "factor": 0.071,
-              "color": "#5eff44",
-              "label": "Jet Pass Louder",
-              "note": "Passing jet, but louder to kick up activity along with the bombing"
             }
           ],
+          "progressionIsRandom": false,
+          "flightHours": [
+            5,
+            22
+          ]
+        },
+        {
+          "id": "fema",
+          "label": "fema",
+          "description": "",
+          "startFactor": 0.022,
+          "cutoffFactor": 0.34,
+          "spawnWeight": 10,
+          "schedulingFactor": 1.5,
+          "ignoreContinueScheduling": false,
+          "isOneTime": false,
+          "freqSandboxKey": "fema",
+          "color": "#5999ff",
+          "weightDropOff": 0.5,
+          "weightMinimum": 5.0,
+          "sfDropOff": null,
+          "sfMinimum": 1,
+          "weightSpan": null,
+          "sfSpan": null,
+          "source": "EHE_presets.lua",
+          "notes": [],
+          "bugNotes": [],
+          "isSub": false,
+          "progression": null,
           "progressionIsRandom": false,
           "flightHours": [
             5,
@@ -473,6 +508,8 @@ const EHE_DATA = {
           "weightMinimum": 5.0,
           "sfDropOff": 0.7,
           "sfMinimum": 1.5,
+          "weightSpan": null,
+          "sfSpan": null,
           "source": "EHE_presets.lua",
           "notes": [],
           "bugNotes": [],
@@ -480,14 +517,14 @@ const EHE_DATA = {
           "progression": [
             {
               "id": "military_UH1H_attack_all",
-              "factor": 0.2121,
+              "factor": 0.1935,
               "color": "#ff4747",
               "label": "Military Uh1H Attack All",
               "note": "UH-1H strafing everything it sees"
             },
             {
               "id": "military_kiowa_attack_all",
-              "factor": 0.303,
+              "factor": 0.2581,
               "color": "#5eff44",
               "label": "Military Kiowa Attack All",
               "note": "Kiowa attacking everything"
@@ -515,6 +552,8 @@ const EHE_DATA = {
           "weightMinimum": 1,
           "sfDropOff": null,
           "sfMinimum": 1,
+          "weightSpan": null,
+          "sfSpan": null,
           "source": "EHE_presets.lua",
           "notes": [],
           "bugNotes": [],
@@ -542,6 +581,8 @@ const EHE_DATA = {
           "weightMinimum": 1,
           "sfDropOff": null,
           "sfMinimum": 1,
+          "weightSpan": null,
+          "sfSpan": null,
           "source": "EHE_presets.lua",
           "notes": [],
           "bugNotes": [],
@@ -569,6 +610,8 @@ const EHE_DATA = {
           "weightMinimum": 1,
           "sfDropOff": 0.6,
           "sfMinimum": 1.0,
+          "weightSpan": null,
+          "sfSpan": null,
           "source": "EHE_presets.lua",
           "notes": [],
           "bugNotes": [],
@@ -632,6 +675,8 @@ const EHE_DATA = {
           "weightMinimum": 1,
           "sfDropOff": null,
           "sfMinimum": 1,
+          "weightSpan": null,
+          "sfSpan": null,
           "source": "EHE_presets.lua",
           "notes": [],
           "bugNotes": [],
@@ -645,43 +690,50 @@ const EHE_DATA = {
               "note": "Cops from Tennessee"
             },
             {
-              "id": "survivors_Bell206_N177TV",
+              "id": "survivors_UH1H_N750HP",
               "weight": 1,
+              "color": "#cfcfcf",
+              "label": "Survivors Uh1H N750Hp",
+              "note": ""
+            },
+            {
+              "id": "survivors_Bell206_N177TV",
+              "weight": 2,
               "color": "#cfcfcf",
               "label": "Survivors Bell206 N177Tv",
               "note": "Fleeing reporters"
             },
             {
               "id": "survivors_Bell206_N95SP",
-              "weight": 1,
+              "weight": 2,
               "color": "#cfcfcf",
               "label": "Survivors Bell206 N95Sp",
               "note": "Cops from Indiana"
             },
             {
               "id": "survivors_Cessna172",
-              "weight": 1,
+              "weight": 2,
               "color": "#cfcfcf",
               "label": "Survivors Cessna172",
               "note": "Taking off from nearby small airfields to ditch traffic"
             },
             {
               "id": "survivors_soldiers_UH1H",
-              "weight": 1,
+              "weight": 2,
               "color": "#cfcfcf",
               "label": "Survivors Soldiers Uh1H",
               "note": "Friendly now ex-soldiers trying to find safety, contrast to the deserters"
             },
             {
               "id": "survivors_Bell206_N120LH",
-              "weight": 1,
+              "weight": 2,
               "color": "#cfcfcf",
               "label": "Survivors Bell206 N120Lh",
               "note": "Richlords fleeing"
             },
             {
               "id": "survivors_Bell206_N5740A",
-              "weight": 1,
+              "weight": 2,
               "color": "#cfcfcf",
               "label": "Survivors Bell206 N5740A",
               "note": "Fleeing reporters"
@@ -694,10 +746,39 @@ const EHE_DATA = {
           ]
         },
         {
+          "id": "resupply",
+          "label": "resupply",
+          "description": "What remains of the government keeping holdouts alive with cargo drops late into the apocalypse",
+          "startFactor": 0.5,
+          "cutoffFactor": 1.0,
+          "spawnWeight": 4,
+          "schedulingFactor": 1.0,
+          "ignoreContinueScheduling": false,
+          "isOneTime": false,
+          "freqSandboxKey": "resupply",
+          "color": "#d8bf59",
+          "weightDropOff": null,
+          "weightMinimum": 1,
+          "sfDropOff": null,
+          "sfMinimum": 1,
+          "weightSpan": null,
+          "sfSpan": null,
+          "source": "EHE_presets.lua",
+          "notes": [],
+          "bugNotes": [],
+          "isSub": false,
+          "progression": null,
+          "progressionIsRandom": false,
+          "flightHours": [
+            8,
+            18
+          ]
+        },
+        {
           "id": "deserters",
           "label": "deserters",
           "description": "Former soldiers turned profiteers. Logically should only be using a single helicopter.",
-          "startFactor": 0.8,
+          "startFactor": 0.55,
           "cutoffFactor": 1.0,
           "spawnWeight": 10,
           "schedulingFactor": 1.0,
@@ -709,6 +790,8 @@ const EHE_DATA = {
           "weightMinimum": 1,
           "sfDropOff": null,
           "sfMinimum": 1,
+          "weightSpan": null,
+          "sfSpan": null,
           "source": "EHE_presets.lua",
           "notes": [],
           "bugNotes": [],
@@ -772,6 +855,8 @@ const EHE_DATA = {
           "weightMinimum": 1,
           "sfDropOff": null,
           "sfMinimum": 1,
+          "weightSpan": null,
+          "sfSpan": null,
           "source": "SWH_presets.lua",
           "notes": [],
           "bugNotes": [],
@@ -842,6 +927,8 @@ const EHE_DATA = {
           "weightMinimum": 1,
           "sfDropOff": null,
           "sfMinimum": 1,
+          "weightSpan": null,
+          "sfSpan": null,
           "source": "SWH_presets.lua",
           "notes": [],
           "bugNotes": [],
@@ -857,7 +944,7 @@ const EHE_DATA = {
             {
               "id": "Helikopter",
               "weight": 1,
-              "color": "#ff4747",
+              "color": "#f435c6",
               "label": "Helikopter",
               "note": ""
             }
@@ -913,6 +1000,14 @@ const EHE_DATA = {
       "hasMatch": true
     },
     {
+      "key": "fema",
+      "label": "Fema",
+      "affectsIDs": [
+        "fema"
+      ],
+      "hasMatch": true
+    },
+    {
       "key": "survivors",
       "label": "Survivors",
       "affectsIDs": [
@@ -921,10 +1016,10 @@ const EHE_DATA = {
       "hasMatch": true
     },
     {
-      "key": "deserters",
-      "label": "Deserters",
+      "key": "resupply",
+      "label": "Resupply",
       "affectsIDs": [
-        "deserters"
+        "resupply"
       ],
       "hasMatch": true
     },
@@ -933,6 +1028,14 @@ const EHE_DATA = {
       "label": "Drones",
       "affectsIDs": [
         "drones"
+      ],
+      "hasMatch": true
+    },
+    {
+      "key": "deserters",
+      "label": "Deserters",
+      "affectsIDs": [
+        "deserters"
       ],
       "hasMatch": true
     },
@@ -954,7 +1057,21 @@ const EHE_DATA = {
     }
   ],
   "issues": [],
-  "initialSimCounts": {}
+  "initialSimCounts": {
+    "superWeirdEventsCopyrighted": 0.0,
+    "survivors": 2.04,
+    "news_Bell206": 1.13,
+    "jets": 9.57,
+    "superWeirdEvents": 3.35,
+    "police": 0.94,
+    "fema": 2.19,
+    "air_raid": 1.0,
+    "military_hostile": 1.71,
+    "deserters": 2.56,
+    "resupply": 1.08,
+    "military_nonhostile": 8.11,
+    "drones": 7.46
+  }
 };
 
 // ── FREQ ENUM ─────────────────────────────────────────────────────────
@@ -990,19 +1107,28 @@ function freqCalc(key,def=2){
   if(v===1)return 0;
   const fc=v-1; return fc===5?50:fc;
 }
+function taperValue(base,dropOff,min,span,day,sd,cod){
+  if(dropOff==null)return base;
+  const len=(span!=null)?span:(cod-sd);
+  const progress=(len>0)?Math.max(0,Math.min(1,(day-sd)/len)):0;
+  return Math.max(base-base*dropOff*progress, min??1);
+}
+function taperedSF(preset,day,sd,cod){
+  return taperValue(preset.schedulingFactor??1,preset.sfDropOff,preset.sfMinimum,preset.sfSpan,day,sd,cod);
+}
+function taperedWeight(preset,day,sd,cod){
+  return taperValue(preset.spawnWeight??10,preset.weightDropOff,preset.weightMinimum,preset.weightSpan,day,sd,cod);
+}
+function isTapering(preset,day,sd){
+  return (preset.sfSpan!=null && day-sd<preset.sfSpan) || (preset.weightSpan!=null && day-sd<preset.weightSpan);
+}
 function relProb(preset,day){
   const {sd,cod}=computeDays(preset.startFactor,preset.cutoffFactor,S.dur,S.startDay);
   if(day<sd||day>cod)return 0;
   const freq=freqCalc(preset.freqSandboxKey,2);
   if(freq===0)return 0;
-  const progress=(cod>sd)?Math.max(0,Math.min(1,(day-sd)/(cod-sd))):0;
-  let sf=preset.schedulingFactor??1;
-  if(preset.sfDropOff!=null)
-    sf=Math.max(sf-sf*preset.sfDropOff*progress, preset.sfMinimum??1);
-  let w=(preset.spawnWeight??10);
-  if(preset.weightDropOff!=null)
-    w=Math.max(w-w*preset.weightDropOff*progress, preset.weightMinimum??1);
-  w=w*freq;
+  const sf=taperedSF(preset,day,sd,cod);
+  const w=taperedWeight(preset,day,sd,cod)*freq;
   const denom=(10-freq)*2500+1000*(day/S.dur);
   const num=Math.floor(freq*sf+.5);
   return w*num/Math.max(denom,1);
@@ -1067,8 +1193,11 @@ function runSimulation(){
   for(let run=0; run<numRuns; run++){
     // 24 ticks per day (one per in-game hour)
     const totalTicks = Math.ceil(S.dur * 24);
+    let scheduledToday = new Set();
+    let currentDay = -1;
     for(let tick=0; tick<totalTicks; tick++){
-      const day = tick / 24;
+      const day = Math.floor(tick / 24);
+      if(day!==currentDay){ currentDay=day; scheduledToday=new Set(); }
       const options = [];
 
       for(const preset of schedulable){
@@ -1083,12 +1212,13 @@ function runSimulation(){
         const available = dayInRange || (startValid && contValid);
         if(!available) continue;
 
+        if(scheduledToday.has(preset.id) && !isTapering(preset,day,sd)) continue;
+
         const freq = freqCalc(preset.freqSandboxKey, 2);
         if(freq===0) continue;
 
-        const sf = preset.schedulingFactor ?? 1;
-        // (presetSettings.eventSpawnWeight or eHelicopter.eventSpawnWeight) * freq
-        const wt = (preset.spawnWeight ?? GLOBAL_WT) * freq;
+        const sf = taperedSF(preset,day,sd,cod);
+        const wt = Math.floor(taperedWeight(preset,day,sd,cod) * freq + 0.5);
 
         if(freq >= 50){
           // Insane: negative denominator → all slots always pass
@@ -1105,6 +1235,7 @@ function runSimulation(){
 
       if(options.length>0){
         const picked = options[Math.floor(Math.random()*options.length)];
+        scheduledToday.add(picked);
         // Insane mode schedules 10 events per selection instead of 1
         const isInsane = rawFreqOf[picked] === 6;
         const n = isInsane ? 10 : 1;

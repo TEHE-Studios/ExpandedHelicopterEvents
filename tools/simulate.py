@@ -418,7 +418,7 @@ local function _fetchStartDayAndCutOffDay(preset)
     local cutOffDay = math.floor((cdf * (startDay + dur)) + 0.5)
     return startDay, cutOffDay
 end
-local _helicore_mod = {{ fetchStartDayAndCutOffDay = _fetchStartDayAndCutOffDay }}
+local _helicore_mod = setmetatable({{ fetchStartDayAndCutOffDay = _fetchStartDayAndCutOffDay }}, {{ __index = function(_, k) return eHelicopter[k] end }})
 
 -- eHeliScheduler stub — populated when the full source is loaded;
 -- fallback functions write directly to it if full source is absent.
@@ -435,6 +435,7 @@ _sim_req["EHE_globalModData.lua"]  = _gmd_module
 _sim_req["EHE_presetCore.lua"]     = presetCore
 _sim_req["EHE_heliCore.lua"]       = _helicore_mod
 _sim_req["EHE_mainCore.lua"]       = _helicore_mod
+_sim_req["EHE_heliVariables.lua"]  = _helicore_mod
 _sim_req["EHE_eventScheduler.lua"] = eHeliScheduler
 
 function require(modname)
@@ -568,7 +569,7 @@ def _strip_file_level_statements(text):
         s = line.lstrip()
         if (s.startswith("Events.") or
                 s.startswith("LuaEventManager.") or
-                re.match(r'^return\s+\w+\s*(?:--.*)?$', s)):
+                re.match(r'^return\s+\w+\s*(?:--.*)?$', line)):
             out.append("-- SIM_STRIPPED: " + line)
         else:
             out.append(line)
@@ -779,7 +780,7 @@ def run_simulation(preset_paths, sandbox, num_runs=100, verbose=False):
 
     runner_lua = f"""
 function run_one_playthrough(run_seed)
-    modData = _make_modData()
+    _make_modData()
     eventsForScheduling = nil
     if eHeliScheduler then eHeliScheduler.eventsForScheduling = nil end
 
@@ -827,7 +828,7 @@ end
 
     smoke_test_lua = """
 function _smoke_test()
-    modData = _make_modData()
+    _make_modData()
     eventsForScheduling = nil
     if eHeliScheduler then eHeliScheduler.eventsForScheduling = nil end
     _counts = {}

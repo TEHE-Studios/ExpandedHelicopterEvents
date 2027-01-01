@@ -201,7 +201,7 @@ def load_main_variable_defaults():
         # Values may span multiple lines (nested tables), so we scan
         # character-by-character from the `=` to find the complete value.
         skip_keys = {"variableBackUp", "initialVars", "temporaryVariables"}
-        header_pat = re.compile(r'^eHelicopter\.(\w+)\s*=\s*', re.MULTILINE)
+        header_pat = re.compile(r'^(?:eHelicopter|vars)\.(\w+)\s*=\s*', re.MULTILINE)
         for hm in header_pat.finditer(text):
             key = hm.group(1)
             if key in skip_keys:
@@ -663,20 +663,24 @@ def build_preset_entry(pid, data, all_presets, group_color):
         spawn_weight   = int(_wraw[0])   if len(_wraw)>0 else 10
         weight_dropoff = float(_wraw[1]) if len(_wraw)>1 else None
         weight_min     = float(_wraw[2]) if len(_wraw)>2 else 1
+        weight_span    = float(_wraw[3]) if len(_wraw)>3 else None
     else:
         spawn_weight   = int(_wraw) if _wraw is not None else 10
         weight_dropoff = None
         weight_min     = 1
+        weight_span    = None
 
     _sfraw = f("schedulingFactor", 1)
     if isinstance(_sfraw, list):
         sched_factor   = float(_sfraw[0]) if len(_sfraw)>0 else 1
         sf_dropoff     = float(_sfraw[1]) if len(_sfraw)>1 else None
         sf_min         = float(_sfraw[2]) if len(_sfraw)>2 else 1
+        sf_span        = float(_sfraw[3]) if len(_sfraw)>3 else None
     else:
         sched_factor   = float(_sfraw) if _sfraw is not None else 1
         sf_dropoff     = None
         sf_min         = 1
+        sf_span        = None
     ignore_cont   = bool(f("ignoreContinueScheduling", False))
     for_sched     = bool(f("forScheduling",            False))
     marker_color  = f("markerColor")
@@ -773,6 +777,8 @@ def build_preset_entry(pid, data, all_presets, group_color):
         "weightMinimum":          weight_min,
         "sfDropOff":              sf_dropoff,
         "sfMinimum":              sf_min,
+        "weightSpan":             weight_span,
+        "sfSpan":                 sf_span,
         "source":                 data.get("_source", ""),
         "notes":                  notes,
         "bugNotes":               bug_notes,
@@ -1150,19 +1156,28 @@ function freqCalc(key,def=2){
   if(v===1)return 0;
   const fc=v-1; return fc===5?50:fc;
 }
+function taperValue(base,dropOff,min,span,day,sd,cod){
+  if(dropOff==null)return base;
+  const len=(span!=null)?span:(cod-sd);
+  const progress=(len>0)?Math.max(0,Math.min(1,(day-sd)/len)):0;
+  return Math.max(base-base*dropOff*progress, min??1);
+}
+function taperedSF(preset,day,sd,cod){
+  return taperValue(preset.schedulingFactor??1,preset.sfDropOff,preset.sfMinimum,preset.sfSpan,day,sd,cod);
+}
+function taperedWeight(preset,day,sd,cod){
+  return taperValue(preset.spawnWeight??10,preset.weightDropOff,preset.weightMinimum,preset.weightSpan,day,sd,cod);
+}
+function isTapering(preset,day,sd){
+  return (preset.sfSpan!=null && day-sd<preset.sfSpan) || (preset.weightSpan!=null && day-sd<preset.weightSpan);
+}
 function relProb(preset,day){
   const {sd,cod}=computeDays(preset.startFactor,preset.cutoffFactor,S.dur,S.startDay);
   if(day<sd||day>cod)return 0;
   const freq=freqCalc(preset.freqSandboxKey,2);
   if(freq===0)return 0;
-  const progress=(cod>sd)?Math.max(0,Math.min(1,(day-sd)/(cod-sd))):0;
-  let sf=preset.schedulingFactor??1;
-  if(preset.sfDropOff!=null)
-    sf=Math.max(sf-sf*preset.sfDropOff*progress, preset.sfMinimum??1);
-  let w=(preset.spawnWeight??10);
-  if(preset.weightDropOff!=null)
-    w=Math.max(w-w*preset.weightDropOff*progress, preset.weightMinimum??1);
-  w=w*freq;
+  const sf=taperedSF(preset,day,sd,cod);
+  const w=taperedWeight(preset,day,sd,cod)*freq;
   const denom=(10-freq)*2500+1000*(day/S.dur);
   const num=Math.floor(freq*sf+.5);
   return w*num/Math.max(denom,1);
@@ -1227,8 +1242,11 @@ function runSimulation(){
   for(let run=0; run<numRuns; run++){
     // 24 ticks per day (one per in-game hour)
     const totalTicks = Math.ceil(S.dur * 24);
+    let scheduledToday = new Set();
+    let currentDay = -1;
     for(let tick=0; tick<totalTicks; tick++){
-      const day = tick / 24;
+      const day = Math.floor(tick / 24);
+      if(day!==currentDay){ currentDay=day; scheduledToday=new Set(); }
       const options = [];
 
       for(const preset of schedulable){
@@ -1243,12 +1261,13 @@ function runSimulation(){
         const available = dayInRange || (startValid && contValid);
         if(!available) continue;
 
+        if(scheduledToday.has(preset.id) && !isTapering(preset,day,sd)) continue;
+
         const freq = freqCalc(preset.freqSandboxKey, 2);
         if(freq===0) continue;
 
-        const sf = preset.schedulingFactor ?? 1;
-        // (presetSettings.eventSpawnWeight or eHelicopter.eventSpawnWeight) * freq
-        const wt = (preset.spawnWeight ?? GLOBAL_WT) * freq;
+        const sf = taperedSF(preset,day,sd,cod);
+        const wt = Math.floor(taperedWeight(preset,day,sd,cod) * freq + 0.5);
 
         if(freq >= 50){
           // Insane: negative denominator → all slots always pass
@@ -1265,6 +1284,7 @@ function runSimulation(){
 
       if(options.length>0){
         const picked = options[Math.floor(Math.random()*options.length)];
+        scheduledToday.add(picked);
         // Insane mode schedules 10 events per selection instead of 1
         const isInsane = rawFreqOf[picked] === 6;
         const n = isInsane ? 10 : 1;

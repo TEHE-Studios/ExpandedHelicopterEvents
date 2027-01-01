@@ -18,7 +18,7 @@ worldStories.zoneTypes = { Forest=true, DeepForest=true, Vegitation=true, Farm=t
 
 worldStories.types = {
 	crash = { weight = 4, presets = {"military_nonhostile", "military_hostile", "news_Bell206", "police", "survivors", "deserters"} },
-	drop = { weight = 3, presets = {"military_UH1H_patrol_emergency", "survivors"} },
+	drop = { weight = 3, presets = {"fema", "survivors"} },
 	flyers = { weight = 2, presets = {"military_UH1H_patrol_emergency", "military_UH1H_patrol_quarantine", "military_UH1H_attack_undead_evac"} },
 	landed = { weight = 3 },
 }
